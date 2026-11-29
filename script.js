@@ -55,7 +55,7 @@
   // ---------- Sections: headings, menu, and hiding empty ones ----------
   const hasContent = {
     dates: (S.specialDates || []).length,
-    cute: (S.cuteWall || []).length,
+    cute: (S.cuteWall || []).length + (S.wallAlbums || []).length,
     shayari: (S.shayaris || []).length,
     letter: ((S.letter && S.letter.body) || []).length,
     moments: (S.happyMoments || []).length,
@@ -154,7 +154,7 @@
 
   // ---------- Her Cuteness wall ----------
   const WIRE = { rect: "M50 0 L12 66 M50 0 L88 66", round: "M50 0 L36 70 M50 0 L64 70" };
-  (S.cuteWall || []).forEach((item) => {
+  function hangOnWall(wallEl, item) {
     const m = media(item);
     const hang = el("figure", "hang reveal");
     const wirePath = svgEl("path", { d: WIRE.rect });
@@ -186,7 +186,18 @@
     frame.append(mat);
     hang.append(el("span", "nail"), wire, frame);
     if (m.caption) hang.append(el("figcaption", "tag", m.caption));
-    $("photo-wall").append(hang);
+    wallEl.append(hang);
+  }
+  (S.cuteWall || []).forEach((item) => hangOnWall($("photo-wall"), item));
+  // albums (assets/wall/<album>/) get their own heading and wall below the main one
+  let lastWall = $("photo-wall");
+  (S.wallAlbums || []).forEach((album) => {
+    const head = el("div", "album-head reveal");
+    head.append(el("span", "album-line"), el("h3", null, album.title), el("span", "album-line"));
+    const wallEl = el("div", "photo-wall");
+    lastWall.after(head, wallEl);
+    lastWall = wallEl;
+    album.items.forEach((item) => hangOnWall(wallEl, item));
   });
 
   // Fairy lights along the curved string (matches the SVG path in index.html)

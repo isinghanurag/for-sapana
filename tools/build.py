@@ -6,6 +6,9 @@ you can also run it locally:  python3 tools/build.py
                     optimised — photos face-centred and cropped to the next frame shape (every
                     3rd frame round, the rest 4:5), videos converted to web-friendly MP4 with a
                     poster — then renamed 0001.jpg, 0002.mp4 … in the order they appear on the wall.
+  assets/wall/<album>/  Each subfolder becomes its own titled group on the wall, e.g.
+                    assets/wall/kochi-diaries/ -> "Kochi Diaries". Put a title.txt inside to
+                    use a different heading. Groups are shown in folder-name order.
   assets/shayari/   Drop shayari pictures here; they're resized (not cropped) and numbered.
   content/dates/    One .md file per special date (see the existing ones for the format).
 
@@ -13,13 +16,16 @@ Writes data.js and refreshes the ?v= cache keys in index.html. Delete a numbered
 from the site; rename (e.g. 0007.jpg -> 0030.jpg) to move it.
 
 Optional extras: pip install pillow pillow-heif "opencv-python-headless<5"; ffmpeg for videos.
-Without OpenCV photos are centre-cropped; without ffmpeg videos are copied as-is with no poster.
+Face detection uses macOS Vision when available, else OpenCV, else a centre crop. Videos use
+ffmpeg, else macOS avconvert, else are copied as-is.
 """
 import hashlib
 import json
 import re
 import shutil
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -41,6 +47,15 @@ PHOTO_EXT = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"}
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm"}
 DONE = re.compile(r"^\d{4}(-poster)?\.(jpg|mp4)$")  # already-processed file names
 FFMPEG = shutil.which("ffmpeg")
+AVCONVERT = shutil.which("avconvert")  # macOS built-in
+SWIFT = shutil.which("swift") if sys.platform == "darwin" else None
+
+VISION_SWIFT = r"""
+import Foundation; import Vision; import AppKit
+guard let cg = NSImage(contentsOfFile: CommandLine.arguments[1])?.cgImage(forProposedRect: nil, context: nil, hints: nil) else { exit(0) }
+let r = VNDetectFaceRectanglesRequest(); try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([r])
+for f in r.results ?? [] { let b = f.boundingBox; print(b.minX, 1 - b.maxY, b.width, b.height) }
+"""
 
 
 # ---------- helpers ----------
@@ -65,6 +80,16 @@ def load_photo(path):
 
 def find_faces(im):
     """Face boxes as (x, y, w, h) fractions of the image, or [] if none / OpenCV missing."""
+    if SWIFT:  # macOS Vision is much better than Haar cascades (handles mirror selfies, profiles)
+        with tempfile.TemporaryDirectory() as td:
+            img, code = Path(td) / "a.jpg", Path(td) / "faces.swift"
+            im.save(img, quality=90)
+            code.write_text(VISION_SWIFT)
+            try:
+                out = subprocess.run([SWIFT, str(code), str(img)], capture_output=True, text=True, timeout=180).stdout
+                return [tuple(map(float, l.split())) for l in out.splitlines() if l.strip()]
+            except (subprocess.SubprocessError, OSError):
+                pass
     if cv2 is None or not hasattr(cv2, "CascadeClassifier"):  # OpenCV 5 dropped Haar cascades; use opencv 4.x
         return []
     gray = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2GRAY)
@@ -99,9 +124,27 @@ def face_crop(im, square):
     return im.crop((round(left), round(top), round(left + cw), round(top + ch))).resize(size, Image.LANCZOS), bool(faces)
 
 
+def poster_from(dest):
+    """Poster frame for a video when ffmpeg isn't available (macOS Quick Look)."""
+    if not shutil.which("qlmanage"):
+        return
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(["qlmanage", "-t", "-s", "1000", "-o", td, str(dest)], capture_output=True, timeout=120)
+        png = next(Path(td).glob("*.png"), None)
+        if png:
+            p = Image.open(png).convert("RGB")
+            p.thumbnail((600, 1000))
+            p.save(dest.with_name(f"{dest.stem}-poster.jpg"), quality=75, optimize=True)
+
+
 def process_video(src, dest):
     if not FFMPEG:
-        shutil.copy(src, dest)
+        if AVCONVERT:  # H.264 at a phone-friendly size
+            subprocess.run([AVCONVERT, "--source", str(src), "--output", str(dest), "--preset", "Preset960x540",
+                            "--replace", "--disableMetadataFilter"], check=True, capture_output=True)
+        else:
+            shutil.copy(src, dest)
+        poster_from(dest)
         return
     # H.264 + faststart plays everywhere (iPhone .MOV is often HEVC, which Chrome can't play); wall videos are muted anyway
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-an",
@@ -112,20 +155,31 @@ def process_video(src, dest):
 
 
 # ---------- steps ----------
-def process_wall():
-    for src in new_files(WALL, PHOTO_EXT | VIDEO_EXT):
-        n = next_free(WALL)
+def wall_folders():
+    """The main wall first, then each album subfolder (alphabetical)."""
+    return [WALL] + sorted(p for p in WALL.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
+def process_wall(folder):
+    for src in new_files(folder, PHOTO_EXT | VIDEO_EXT):
+        n = next_free(folder)
+        label = folder.relative_to(WALL.parent)
         if src.suffix.lower() in VIDEO_EXT:
-            dest = WALL / f"{n:04d}.mp4"
+            dest = folder / f"{n:04d}.mp4"
             process_video(src, dest)
-            print(f"wall   {src.name} -> {dest.name} (video, {dest.stat().st_size / 1e6:.1f} MB)")
+            print(f"{label}  {src.name} -> {dest.name} (video, {dest.stat().st_size / 1e6:.1f} MB)")
         else:
             square = (n - 1) % 3 == 1  # keeps the rect / round / rect rhythm of the wall
             img, found = face_crop(load_photo(src), square)
-            dest = WALL / f"{n:04d}.jpg"
+            dest = folder / f"{n:04d}.jpg"
             img.save(dest, quality=85, optimize=True)
-            print(f"wall   {src.name} -> {dest.name} ({'round' if square else 'rect'}, {'face-centred' if found else 'centre-cropped'})")
+            print(f"{label}  {src.name} -> {dest.name} ({'round' if square else 'rect'}, {'face-centred' if found else 'centre-cropped'})")
         src.unlink()
+
+
+def album_title(folder):
+    t = folder / "title.txt"
+    return t.read_text(encoding="utf-8").strip() if t.exists() else folder.name.replace("-", " ").replace("_", " ").title()
 
 
 def process_shayari():
@@ -162,12 +216,16 @@ def write_data():
     data = {
         "specialDates": read_dates(),
         "cuteWall": [media_entry(p) for p in numbered(WALL)],
+        "wallAlbums": [{"title": album_title(f), "items": [media_entry(p) for p in numbered(f)]}
+                       for f in wall_folders()[1:] if numbered(f)],
         "shayaris": [media_entry(p) for p in numbered(SHAYARI)],
     }
     js = "// Generated by tools/build.py from content/dates, assets/wall and assets/shayari — don't edit by hand.\n"
     js += "window.SITE_DATA = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
     (ROOT / "data.js").write_text(js, encoding="utf-8")
-    print(f"data.js: {len(data['specialDates'])} dates, {len(data['cuteWall'])} wall items, {len(data['shayaris'])} shayaris")
+    albums = ", ".join(f"{a['title']} ({len(a['items'])})" for a in data["wallAlbums"])
+    print(f"data.js: {len(data['specialDates'])} dates, {len(data['cuteWall'])} wall items, "
+          f"{len(data['shayaris'])} shayaris{', albums: ' + albums if albums else ''}")
 
 
 def refresh_cache_keys():
@@ -183,7 +241,8 @@ def refresh_cache_keys():
 if __name__ == "__main__":
     for d in (WALL, SHAYARI, DATES):
         d.mkdir(parents=True, exist_ok=True)
-    process_wall()
+    for folder in wall_folders():
+        process_wall(folder)
     process_shayari()
     write_data()
     refresh_cache_keys()

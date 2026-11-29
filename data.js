@@ -67,6 +67,29 @@ window.SITE_DATA = {
     "assets/wall/0026.jpg",
     "assets/wall/0027.jpg"
   ],
+  "wallAlbums": [
+    {
+      "title": "Kochi Diaries",
+      "items": [
+        "assets/wall/kochi-diaries/0001.jpg",
+        "assets/wall/kochi-diaries/0002.jpg",
+        "assets/wall/kochi-diaries/0003.jpg",
+        "assets/wall/kochi-diaries/0004.jpg",
+        "assets/wall/kochi-diaries/0005.jpg",
+        "assets/wall/kochi-diaries/0006.jpg",
+        "assets/wall/kochi-diaries/0007.jpg",
+        {
+          "src": "assets/wall/kochi-diaries/0008.mp4",
+          "poster": "assets/wall/kochi-diaries/0008-poster.jpg"
+        },
+        "assets/wall/kochi-diaries/0009.jpg",
+        "assets/wall/kochi-diaries/0010.jpg",
+        "assets/wall/kochi-diaries/0011.jpg",
+        "assets/wall/kochi-diaries/0012.jpg",
+        "assets/wall/kochi-diaries/0013.jpg"
+      ]
+    }
+  ],
   "shayaris": [
     "assets/shayari/0001.jpg",
     "assets/shayari/0002.jpg",
