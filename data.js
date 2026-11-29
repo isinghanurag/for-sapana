@@ -31,9 +31,7 @@ window.SITE_DATA = {
     "assets/wall/0002.jpg",
     "assets/wall/0003.jpg",
     "assets/wall/0004.jpg",
-    "assets/wall/0005.jpg",
     "assets/wall/0006.jpg",
-    "assets/wall/0007.jpg",
     "assets/wall/0008.jpg",
     "assets/wall/0009.jpg",
     "assets/wall/0010.jpg",
@@ -71,7 +69,6 @@ window.SITE_DATA = {
     {
       "title": "Kochi Diaries",
       "items": [
-        "assets/wall/kochi-diaries/0001.jpg",
         "assets/wall/kochi-diaries/0002.jpg",
         "assets/wall/kochi-diaries/0003.jpg",
         "assets/wall/kochi-diaries/0004.jpg",
@@ -86,7 +83,10 @@ window.SITE_DATA = {
         "assets/wall/kochi-diaries/0010.jpg",
         "assets/wall/kochi-diaries/0011.jpg",
         "assets/wall/kochi-diaries/0012.jpg",
-        "assets/wall/kochi-diaries/0013.jpg"
+        "assets/wall/kochi-diaries/0013.jpg",
+        "assets/wall/kochi-diaries/0014.jpg",
+        "assets/wall/kochi-diaries/0015.jpg",
+        "assets/wall/kochi-diaries/0016.jpg"
       ]
     }
   ],
