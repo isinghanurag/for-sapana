@@ -1,13 +1,13 @@
-// ✏️ Everything you see on the site comes from this file — no need to touch the others.
+// ✏️ Words, music and settings for the site. Photos, videos and special dates live in folders:
 //
-// Quick guide
-//  • Dates: "YYYY-MM-DD" (or "YYYY-MM-DDTHH:MM:SS+05:30" for an exact moment).
-//  • Media lists accept just a file name: photos are looked up in assets/photos/, videos (.mp4) in assets/videos/.
-//    Square photos hang in round frames, 4:5 photos in rectangular ones (tools/add_media.py crops them for you).
-//    Need a caption? Use { src: "cute-40.jpg", caption: "Diwali 🪔" } instead of the plain name.
-//  • A video's poster image is found automatically as <name>-poster.jpg next to it.
-//  • Leave a list empty ([]) and that section — and its menu link — disappears.
-//  • After editing, bump ?v= in index.html (or run: python3 tools/bump_version.py) so phones load the new version.
+//  • Special dates   → content/dates/   one .md file per date (copy an existing one)
+//  • Her Cuteness    → assets/wall/     drop any photo or video (JPG, PNG, HEIC, MP4, MOV …)
+//  • Shayari         → assets/shayari/  drop shayari pictures
+//
+// Push to GitHub and the site rebuilds itself: new files are optimised, cropped, numbered and
+// published automatically (see tools/build.py). To preview locally first: python3 tools/build.py
+//
+// Dates use "YYYY-MM-DD" (or "YYYY-MM-DDTHH:MM:SS+05:30" for an exact moment).
 
 window.SITE = {
   hisName: "Anurag Singh",
@@ -42,49 +42,6 @@ window.SITE = {
     letter:  { nav: "Letter" },
     moments: { nav: "Coming Soon",  title: "Our Happy Moments", subtitle: "Memories we are yet to make" },
   },
-
-  specialDates: [
-    {
-      icon: "💬",
-      title: `First Conversation`,
-      date: "2026-11-02",
-      story: `It all started on Jeevansathi.com. I smartly and politely got your number, and from there our story moved to WhatsApp. Then, on the 2nd day, I didn't text you at all - and that evening my screen blipped with a "disappeared" text from you. That's when I realised you were interested too, and from then on there was no looking back.`
-    },
-    {
-      icon: "❤️",
-      title: `My "I Love You"`,
-      date: "2026-11-06",
-      story: `Just a few days later, you were travelling back home for Deepavali. So much mess had happened, and you poured all your emotions out to me. In the middle of all that, you told me "You love me". I know it wasn't the official one, but from that moment I didn't want to hold back anymore - and from the very next day, I openly accepted that I'm falling for you.`
-    },
-    {
-      icon: "🪔",
-      title: `Our First Fight`,
-      date: "2026-11-07",
-      story: `And then, right the next day, I goofed up. I said something you didn't like, and you just blasted at me. We slept muhh phulake that night. But the next morning was Deepawali, 8th November - your favourite festival - and I couldn't let it be ruined for you. We were both feeling terrible, so I collected all my strength and texted you a long Happy Diwali message. You responded so warmly, and my heart fell for you a little more that day.`
-    },
-    {
-      icon: "💞",
-      title: `Your "I Love You" Day`,
-      date: "2026-11-25",
-      story: `Then came the day that was a roller coaster for you. It started sweet - the pretty dresses of my choice got delivered to you (credit lelu thodi apni pasand ki). But then we had a small argument, you had to travel to Kochi via Bhopal, the train got delayed, and on the way you heard about your Papa's dengue. You were just not happy. I had already planned to do something special for you once you reached Bhopal, and honestly, I was a bit scared because of your mood. But I was like fuck it - I'll do it for her even if she gets mad, and I'll handle it calmly. That one step turned out to be a masterstroke. It was the food you had told me only once that you like, and you loved it. And then you turned to me with "Anurag Singh: I ... Love ... You!"`
-    }
-  ],
-
-  // Her Cuteness wall (photos and videos, in display order)
-  cuteWall: [
-    "cute-1.jpg", "cute-2.jpg", "cute-5.jpg", "cute-6.jpg",
-    "cute-9.jpg", "cute-10.jpg", "cute-11.jpg", "cute-13.jpg",
-    "cute-14.jpg", "cute-15.jpg", "video-1.mp4", "cute-16.jpg",
-    "cute-18.jpg", "cute-19.jpg", "video-2.mp4", "cute-22.jpg",
-    "cute-23.jpg", "cute-24.jpg", "video-3.mp4", "cute-26.jpg",
-    "cute-28.jpg", "cute-29.jpg", "video-4.mp4", "cute-31.jpg",
-    "cute-32.jpg", "cute-33.jpg", "cute-34.jpg"
-  ],
-
-  // Pictures of your shayaris
-  shayaris: [
-    "shayari-1.jpg", "shayari-2.jpg", "shayari-3.jpg"
-  ],
 
   // Coming Soon frames — once a moment happens, remove comingSoon and add photo / date / text
   happyMoments: [
