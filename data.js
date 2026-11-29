@@ -27,72 +27,72 @@ window.SITE_DATA = {
     }
   ],
   "cuteWall": [
-    "assets/wall/0001.jpg",
-    "assets/wall/0002.jpg",
-    "assets/wall/0003.jpg",
-    "assets/wall/0004.jpg",
-    "assets/wall/0006.jpg",
-    "assets/wall/0008.jpg",
-    "assets/wall/0009.jpg",
-    "assets/wall/0010.jpg",
+    "assets/wall/0001.jpg?v=9982f0ec",
+    "assets/wall/0002.jpg?v=35d24f21",
+    "assets/wall/0003.jpg?v=ad4f176b",
+    "assets/wall/0004.jpg?v=34e3415d",
+    "assets/wall/0006.jpg?v=1c02f705",
+    "assets/wall/0008.jpg?v=64bdfc84",
+    "assets/wall/0009.jpg?v=5a0626cb",
+    "assets/wall/0010.jpg?v=511f5968",
     {
-      "src": "assets/wall/0011.mp4",
-      "poster": "assets/wall/0011-poster.jpg"
+      "src": "assets/wall/0011.mp4?v=fdddadb9",
+      "poster": "assets/wall/0011-poster.jpg?v=3fa8ccb9"
     },
-    "assets/wall/0012.jpg",
-    "assets/wall/0013.jpg",
-    "assets/wall/0014.jpg",
+    "assets/wall/0012.jpg?v=80b6654d",
+    "assets/wall/0013.jpg?v=1a643e95",
+    "assets/wall/0014.jpg?v=2dbb8ee8",
     {
-      "src": "assets/wall/0015.mp4",
-      "poster": "assets/wall/0015-poster.jpg"
+      "src": "assets/wall/0015.mp4?v=53fdcbe5",
+      "poster": "assets/wall/0015-poster.jpg?v=0d4b17bc"
     },
-    "assets/wall/0016.jpg",
-    "assets/wall/0017.jpg",
-    "assets/wall/0018.jpg",
+    "assets/wall/0016.jpg?v=5bdd1407",
+    "assets/wall/0017.jpg?v=9394a65f",
+    "assets/wall/0018.jpg?v=1ace406f",
     {
-      "src": "assets/wall/0019.mp4",
-      "poster": "assets/wall/0019-poster.jpg"
+      "src": "assets/wall/0019.mp4?v=9108182c",
+      "poster": "assets/wall/0019-poster.jpg?v=6466efc8"
     },
-    "assets/wall/0020.jpg",
-    "assets/wall/0021.jpg",
-    "assets/wall/0022.jpg",
+    "assets/wall/0020.jpg?v=3ecf14dc",
+    "assets/wall/0021.jpg?v=34f4da16",
+    "assets/wall/0022.jpg?v=4dc9aa58",
     {
-      "src": "assets/wall/0023.mp4",
-      "poster": "assets/wall/0023-poster.jpg"
+      "src": "assets/wall/0023.mp4?v=86c0248e",
+      "poster": "assets/wall/0023-poster.jpg?v=c8db3f33"
     },
-    "assets/wall/0024.jpg",
-    "assets/wall/0025.jpg",
-    "assets/wall/0026.jpg",
-    "assets/wall/0027.jpg"
+    "assets/wall/0024.jpg?v=a61e846c",
+    "assets/wall/0025.jpg?v=5e4f238d",
+    "assets/wall/0026.jpg?v=f0fe5ca6",
+    "assets/wall/0027.jpg?v=17154cef"
   ],
   "wallAlbums": [
     {
       "title": "Kochi Diaries",
       "items": [
-        "assets/wall/kochi-diaries/0002.jpg",
-        "assets/wall/kochi-diaries/0003.jpg",
-        "assets/wall/kochi-diaries/0004.jpg",
-        "assets/wall/kochi-diaries/0005.jpg",
-        "assets/wall/kochi-diaries/0006.jpg",
-        "assets/wall/kochi-diaries/0007.jpg",
+        "assets/wall/kochi-diaries/0002.jpg?v=4260ce01",
+        "assets/wall/kochi-diaries/0003.jpg?v=46a26d8a",
+        "assets/wall/kochi-diaries/0004.jpg?v=8ef767d8",
+        "assets/wall/kochi-diaries/0005.jpg?v=94e08f3e",
+        "assets/wall/kochi-diaries/0006.jpg?v=f7b76bf4",
+        "assets/wall/kochi-diaries/0007.jpg?v=e8463c84",
         {
-          "src": "assets/wall/kochi-diaries/0008.mp4",
-          "poster": "assets/wall/kochi-diaries/0008-poster.jpg"
+          "src": "assets/wall/kochi-diaries/0008.mp4?v=7ea9fa34",
+          "poster": "assets/wall/kochi-diaries/0008-poster.jpg?v=62612188"
         },
-        "assets/wall/kochi-diaries/0009.jpg",
-        "assets/wall/kochi-diaries/0010.jpg",
-        "assets/wall/kochi-diaries/0011.jpg",
-        "assets/wall/kochi-diaries/0012.jpg",
-        "assets/wall/kochi-diaries/0013.jpg",
-        "assets/wall/kochi-diaries/0014.jpg",
-        "assets/wall/kochi-diaries/0015.jpg",
-        "assets/wall/kochi-diaries/0016.jpg"
+        "assets/wall/kochi-diaries/0009.jpg?v=d9269eb4",
+        "assets/wall/kochi-diaries/0010.jpg?v=64ee3e24",
+        "assets/wall/kochi-diaries/0011.jpg?v=0ed0970b",
+        "assets/wall/kochi-diaries/0012.jpg?v=5506d480",
+        "assets/wall/kochi-diaries/0013.jpg?v=8ca4f32c",
+        "assets/wall/kochi-diaries/0014.jpg?v=1798155f",
+        "assets/wall/kochi-diaries/0015.jpg?v=f54f3325",
+        "assets/wall/kochi-diaries/0016.jpg?v=938d1f59"
       ]
     }
   ],
   "shayaris": [
-    "assets/shayari/0001.jpg",
-    "assets/shayari/0002.jpg",
-    "assets/shayari/0003.jpg"
+    "assets/shayari/0001.jpg?v=91de64ff",
+    "assets/shayari/0002.jpg?v=c8056a2f",
+    "assets/shayari/0003.jpg?v=4cf8276e"
   ]
 };

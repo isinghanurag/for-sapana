@@ -205,11 +205,16 @@ def read_dates():
     return sorted(dates, key=lambda d: d["date"])
 
 
+def url(p):
+    """Content hash in the URL, so a renamed/swapped photo never shows a stale cached copy."""
+    return f"{p.relative_to(ROOT)}?v={hashlib.sha1(p.read_bytes()).hexdigest()[:8]}"
+
+
 def media_entry(p):
     if p.suffix == ".mp4":
         poster = p.with_name(f"{p.stem}-poster.jpg")
-        return {"src": str(p.relative_to(ROOT)), "poster": str(poster.relative_to(ROOT)) if poster.exists() else ""}
-    return str(p.relative_to(ROOT))
+        return {"src": url(p), "poster": url(poster) if poster.exists() else ""}
+    return url(p)
 
 
 def write_data():

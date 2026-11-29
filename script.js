@@ -27,7 +27,7 @@
   const daysSince = (s) => Math.floor((Date.now() - parseDate(s)) / 86400000);
 
   // A media item is either a file name ("cute-1.jpg", "video-1.mp4") or { src, caption, poster, position, round }
-  const VIDEO_EXT = /\.(mp4|webm|mov)$/i;
+  const VIDEO_EXT = /\.(mp4|webm|mov)(\?.*)?$/i;
   const media = (item) => {
     const m = typeof item === "string" ? { src: item } : { ...item };
     m.src = m.src || m.photo || m.video; // older { photo } / { video } entries still work
