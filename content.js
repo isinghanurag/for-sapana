@@ -1,24 +1,47 @@
-// ✏️ Edit everything about your story here — no need to touch the other files.
-// Dates use the format YYYY-MM-DD. Photos go in assets/photos/ (leave "" for a decorative placeholder).
+// ✏️ Everything you see on the site comes from this file — no need to touch the others.
+//
+// Quick guide
+//  • Dates: "YYYY-MM-DD" (or "YYYY-MM-DDTHH:MM:SS+05:30" for an exact moment).
+//  • Media lists accept just a file name: photos are looked up in assets/photos/, videos (.mp4) in assets/videos/.
+//    Square photos hang in round frames, 4:5 photos in rectangular ones (tools/add_media.py crops them for you).
+//    Need a caption? Use { src: "cute-40.jpg", caption: "Diwali 🪔" } instead of the plain name.
+//  • A video's poster image is found automatically as <name>-poster.jpg next to it.
+//  • Leave a list empty ([]) and that section — and its menu link — disappears.
+//  • After editing, bump ?v= in index.html (or run: python3 tools/bump_version.py) so phones load the new version.
 
 window.SITE = {
-  herName: "Sapana Singh",
   hisName: "Anurag Singh",
-  heroTitle: "Mr. & Mrs. Singh",
-  heroNames: "Sapana & Anurag",
-  hashtag: "#SinghSquared",
+  herName: "Sapana Singh",
 
-  // Curtain intro shown before the site opens (her tap also starts the music)
+  // Opening screen shown before the site opens (her tap also starts the music)
   intro: { line: "For", name: "Sapana", hint: "tap to open my heart ♡" },
-  greeting: "~ This is for you - Mera Baacha! ~",
-  heroTagline: "Like the mountains hold the sky, I'll always hold you.",
-  heroSubline: "You are my favourite view",
 
-  // The counter at the top counts from this date
+  // Title card on the first page
+  hero: {
+    greeting: "~ This is for you - Mera Baacha! ~",
+    title: "Mr. & Mrs. Singh",
+    names: "Sapana & Anurag",
+    hashtag: "#SinghSquared",
+    tagline: "Like the mountains hold the sky, I'll always hold you.",
+    subline: "You are my favourite view",
+    button: "Enter Our Story ↓",
+  },
+
+  // The counter on the first page counts up from this moment
   togetherSince: "2026-11-01T22:09:00+05:30", // 1 Nov 2026, 10:09 PM IST
 
-  // Background music — audio only (hidden YouTube player of the official video)
-  music: { title: "Aaoge Jab Tum", artist: "Ustad Rashid Khan", youtubeId: "WPwTPhFMm3k" }, // full song on repeat; add start/end (seconds) to loop just a part
+  // Background music — audio only (hidden YouTube player). Plays the full song on repeat;
+  // add start/end (in seconds) to loop just one part, e.g. start: 30, end: 105
+  music: { title: "Aaoge Jab Tum", artist: "Ustad Rashid Khan", youtubeId: "WPwTPhFMm3k" },
+
+  // Section headings and their menu labels (sections appear in the order they're written in index.html)
+  sections: {
+    dates:   { nav: "Our Dates",    title: "Our Special Dates", subtitle: "The days that changed everything" },
+    cute:    { nav: "Her Cuteness", title: "Her Cuteness",      subtitle: "Our little wall of her adorable moods" },
+    shayari: { nav: "Shayari",      title: "Shayari For You",   subtitle: "Words I wrote with your name in my heart" },
+    letter:  { nav: "Letter" },
+    moments: { nav: "Coming Soon",  title: "Our Happy Moments", subtitle: "Memories we are yet to make" },
+  },
 
   specialDates: [
     {
@@ -47,53 +70,27 @@ window.SITE = {
     }
   ],
 
-  // Put her photos in assets/photos/ and set photo: "assets/photos/<file name>"
-  happyMoments: [
-    // comingSoon: true shows a "Coming Soon" frame — remove it and add photo/date/text once it happens
-    { title: "Our First Date", date: "", text: "", photo: "", comingSoon: true },
-    { title: "Our First Trip", date: "", text: "", photo: "", comingSoon: true },
-    { title: "Sunset Together", date: "", text: "", photo: "", comingSoon: true }
-  ],
-
-  // Pictures of your shayaris — put them in assets/photos/
-  shayaris: [
-    { photo: "assets/photos/shayari-1.jpg", caption: "" },
-    { photo: "assets/photos/shayari-2.jpg", caption: "" },
-    { photo: "assets/photos/shayari-3.jpg", caption: "" }
-  ],
-
-  // Her Cuteness photo wall — add as many frames as you like
-  // optional position: "x% y%" moves the crop focus (e.g. "35% 75%" = left/bottom)
-  // round: true shows the frame as a circle (photo should be square-cropped)
-  // videos: { video: "assets/videos/x.mp4", poster: "assets/videos/x-poster.jpg" } play muted on a loop
+  // Her Cuteness wall (photos and videos, in display order)
   cuteWall: [
-    { photo: "assets/photos/cute-1.jpg", caption: "" },
-    { photo: "assets/photos/cute-2.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-5.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-6.jpg", caption: "" },
-    { photo: "assets/photos/cute-9.jpg", caption: "" },
-    { photo: "assets/photos/cute-10.jpg", caption: "" },
-    { photo: "assets/photos/cute-11.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-13.jpg", caption: "" },
-    { photo: "assets/photos/cute-14.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-15.jpg", caption: "" },
-    { video: "assets/videos/video-1.mp4", poster: "assets/videos/video-1-poster.jpg", caption: "" },
-    { photo: "assets/photos/cute-16.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-18.jpg", caption: "" },
-    { photo: "assets/photos/cute-19.jpg", caption: "", round: true },
-    { video: "assets/videos/video-2.mp4", poster: "assets/videos/video-2-poster.jpg", caption: "" },
-    { photo: "assets/photos/cute-22.jpg", caption: "" },
-    { photo: "assets/photos/cute-23.jpg", caption: "" },
-    { photo: "assets/photos/cute-24.jpg", caption: "", round: true },
-    { video: "assets/videos/video-3.mp4", poster: "assets/videos/video-3-poster.jpg", caption: "" },
-    { photo: "assets/photos/cute-26.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-28.jpg", caption: "" },
-    { photo: "assets/photos/cute-29.jpg", caption: "", round: true },
-    { video: "assets/videos/video-4.mp4", poster: "assets/videos/video-4-poster.jpg", caption: "" },
-    { photo: "assets/photos/cute-31.jpg", caption: "", round: true },
-    { photo: "assets/photos/cute-32.jpg", caption: "" },
-    { photo: "assets/photos/cute-33.jpg", caption: "" },
-    { photo: "assets/photos/cute-34.jpg", caption: "", round: true }
+    "cute-1.jpg", "cute-2.jpg", "cute-5.jpg", "cute-6.jpg",
+    "cute-9.jpg", "cute-10.jpg", "cute-11.jpg", "cute-13.jpg",
+    "cute-14.jpg", "cute-15.jpg", "video-1.mp4", "cute-16.jpg",
+    "cute-18.jpg", "cute-19.jpg", "video-2.mp4", "cute-22.jpg",
+    "cute-23.jpg", "cute-24.jpg", "video-3.mp4", "cute-26.jpg",
+    "cute-28.jpg", "cute-29.jpg", "video-4.mp4", "cute-31.jpg",
+    "cute-32.jpg", "cute-33.jpg", "cute-34.jpg"
+  ],
+
+  // Pictures of your shayaris
+  shayaris: [
+    "shayari-1.jpg", "shayari-2.jpg", "shayari-3.jpg"
+  ],
+
+  // Coming Soon frames — once a moment happens, remove comingSoon and add photo / date / text
+  happyMoments: [
+    { title: "Our First Date", icon: "🌹", comingSoon: true },
+    { title: "Our First Trip", icon: "🏔️", comingSoon: true },
+    { title: "Sunset Together", icon: "🌅", comingSoon: true },
   ],
 
   letter: {
@@ -108,5 +105,7 @@ window.SITE = {
     ],
     signOff: "Your Lovely",
     from: "Chu-kundaar"
-  }
+  },
+
+  footer: "Made with ❤️ among the mountains",
 };

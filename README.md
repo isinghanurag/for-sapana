@@ -1,17 +1,41 @@
 # 🏔️ Our Love Story
 
-A mountain-themed love story website: dawn over layered snow-capped peaks with drifting fog and pine forests, a cosy log-cabin photo wall, gentle snowfall, background music and a mountain-postcard love letter.
+A mountain-themed love story website: a starry-night intro, real mountain photography, a timeline of special dates, a cosy log-cabin wall of photos and videos, shayari, a mountain-postcard love letter and background music.
 
 Pure HTML/CSS/JS. No build step and no dependencies.
 
-## Make it yours
+## Project layout
 
-1. Edit **`content.js`**: names, dates, moments, cute behaviours and the letter.
-2. Put photos in `assets/photos/` and reference them, e.g. `photo: "assets/photos/first-date.jpg"`.
-3. `cuteWall` is the hanging photo wall. Add `photo` (and an optional `caption`) for each frame.
-4. Shayari pictures go in `shayaris` in `content.js`. The Shayari section only appears once you add at least one.
-5. Background music is the official YouTube video set in `music.youtubeId`. It starts when she taps "Enter Our Story" or the music button.
-6. Open `index.html` in a browser to preview.
+| File | What it is |
+|---|---|
+| `content.js` | **All the words, dates, songs and media lists.** This is the only file you normally edit. |
+| `index.html` | Page structure: which sections exist and in what order. |
+| `script.js` | Builds the page from `content.js`. |
+| `styles.css` | The look. |
+| `assets/photos/`, `assets/videos/`, `assets/bg/` | Wall photos and shayaris, wall videos (+ `-poster.jpg`), section background photos. |
+| `tools/` | Helper scripts (below). |
+
+## Common changes
+
+**Add photos or videos to the Her Cuteness wall.** One command face-centres and crops each photo to the right frame shape, copies videos and makes their poster, adds them to `content.js` and bumps the cache version:
+
+```sh
+python3 tools/add_media.py wall    ~/Downloads/IMG_1.JPG ~/Downloads/clip.MP4
+python3 tools/add_media.py shayari ~/Downloads/new-shayari.png
+```
+
+(Needs `pip3 install pillow`; face detection uses macOS built-ins.)
+
+**Edit by hand.** In `content.js`, media lists take plain file names: photos are looked up in `assets/photos/`, `.mp4` files in `assets/videos/`. Square photos hang in round frames, 4:5 photos in rectangular ones. For a caption, use `{ src: "cute-40.jpg", caption: "Diwali 🪔" }`.
+
+**Other edits, all in `content.js`:**
+- **Add a special date:** add an entry to `specialDates` (`icon`, `title`, `date`, `story`).
+- **A Coming Soon moment happened:** in `happyMoments`, remove `comingSoon` and add `photo`, `date` and `text`.
+- **Change the song:** set `music.youtubeId` (the part after `watch?v=`). Add `start` / `end` in seconds to loop just one part.
+- **Rename a section or its menu link:** edit `sections`.
+- **Hide a section:** empty its list (`[]`). The section and its menu link disappear.
+
+**After any edit, run** `python3 tools/bump_version.py` (the add tool does this for you) so phones don't keep showing a cached version. Then preview with `python3 -m http.server` and open http://localhost:8000.
 
 ## Publish for free (GitHub Pages)
 
