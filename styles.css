@@ -222,7 +222,9 @@ section { scroll-margin-top: 64px; }
 .card .ago { position: relative; display: inline-block; margin-top: 1rem; font-size: 1rem; color: var(--dusk); font-style: italic; }
 
 /* ---------- Coming Soon moments ---------- */
-.moments { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.8rem; }
+.moments { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+.moments > * { flex: 0 1 250px; }
+@media (max-width: 600px) { .moments > * { flex-basis: 100%; max-width: 340px; } }
 .jharokha { text-align: center; filter: drop-shadow(0 18px 26px rgba(42, 47, 90, .18)); }
 .jharokha .frame {
   position: relative; aspect-ratio: 3 / 4; overflow: hidden;

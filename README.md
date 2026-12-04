@@ -10,7 +10,7 @@ Push to GitHub and a GitHub Action (`.github/workflows/build.yml`) does the rest
 
 | To add… | Do this |
 |---|---|
-| A photo or video on **Her Cuteness** | Drop the file (JPG, PNG, HEIC, MP4, MOV…, any name) into `assets/wall/` and push. Photos are face-centred and cropped to the next frame shape; videos are converted to web-friendly MP4 with a poster. Files are renamed `0028.jpg`, `0029.mp4`… If the camera recorded when it was taken, that date appears on top of the frame (send originals by AirDrop or "send as file"; WhatsApp-forwarded copies have no date). |
+| A photo or video on **Her Cuteness** | Drop the file (JPG, PNG, HEIC, MP4, MOV…, any name) into `assets/wall/` and push. Photos are face-centred and cropped to the next frame shape; videos are converted to web-friendly MP4 with a poster. Files are renamed `0028.jpg`, `0029.mp4`… Each frame shows a date on top: start the file name with a date (`2026-11-20 beach.jpg`) to choose it; otherwise the date the camera recorded is used (send originals by AirDrop or "send as document" — WhatsApp-forwarded copies lose it), else the upload date. |
 | A titled **album** on the wall (e.g. "Kochi Diaries") | Make a subfolder such as `assets/wall/kochi-diaries/` and drop files in. The folder name becomes the heading; add a `title.txt` inside to use different wording. |
 | A **shayari** picture | Drop it into `assets/shayari/` and push. |
 | A **special date** | Copy any file in `content/dates/`, e.g. `2026-12-15-our-first-date.md`, edit it and push. |

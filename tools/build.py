@@ -6,8 +6,9 @@ you can also run it locally:  python3 tools/build.py
                     optimised — photos face-centred and cropped to the next frame shape (every
                     3rd frame round, the rest 4:5), videos converted to web-friendly MP4 with a
                     poster — then renamed 0001.jpg, 0002.mp4 … in the order they appear on the wall.
-                    If the camera recorded when it was taken, that date is shown on top of the frame
-                    (photos forwarded via WhatsApp lose it, so they show no date).
+                    Each photo shows a date on top of its frame: put one at the start of the file name
+                    ("2026-11-20 beach.jpg") to choose it, else the date the camera recorded is used,
+                    else the upload date (WhatsApp-forwarded copies lose the camera date).
   assets/wall/<album>/  Each subfolder becomes its own titled group on the wall, e.g.
                     assets/wall/kochi-diaries/ -> "Kochi Diaries". Put a title.txt inside to
                     use a different heading. Groups are shown in folder-name order.
@@ -28,7 +29,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageOps
 
@@ -112,6 +115,18 @@ def date_taken(src):
             pass
     m = re.match(r"(\d{4})[:-](\d{2})[:-](\d{2})", str(raw).strip())
     return f"{m[1]}-{m[2]}-{m[3]}" if m else None
+
+
+def pick_date(src):
+    """Date shown on the frame: one in the file name ("2026-11-20 beach.jpg") wins, then the date the
+    camera recorded, else today (the upload date, India time)."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", src.name)
+    if m:
+        return m[1], "given"
+    taken = date_taken(src)
+    if taken:
+        return taken, "taken"
+    return datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat(), "uploaded"
 
 
 def exif_with(date):
@@ -221,8 +236,8 @@ def process_wall(folder):
     for src in new_files(folder, PHOTO_EXT | VIDEO_EXT):
         n = next_free(folder)
         label = folder.relative_to(WALL.parent)
-        date = date_taken(src)
-        when = f", taken {date}" if date else ", no date"
+        date, how = pick_date(src)
+        when = f", {how} {date}"
         if src.suffix.lower() in VIDEO_EXT:
             dest = folder / f"{n:04d}.mp4"
             process_video(src, dest)

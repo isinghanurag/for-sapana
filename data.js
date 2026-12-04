@@ -31,74 +31,192 @@ window.SITE_DATA = {
       "src": "assets/wall/0001.jpg?v=3839b4fb",
       "date": "2026-11-28"
     },
-    "assets/wall/0002.jpg?v=35d24f21",
+    {
+      "src": "assets/wall/0002.jpg?v=45730294",
+      "date": "2026-11-27"
+    },
     {
       "src": "assets/wall/0003.jpg?v=bacac019",
       "date": "2026-11-23"
     },
-    "assets/wall/0004.jpg?v=34e3415d",
+    {
+      "src": "assets/wall/0004.jpg?v=bbb3ddd2",
+      "date": "2026-11-27"
+    },
     {
       "src": "assets/wall/0006.jpg?v=62012c0e",
       "date": "2026-11-22"
     },
-    "assets/wall/0008.jpg?v=64bdfc84",
-    "assets/wall/0009.jpg?v=5a0626cb",
-    "assets/wall/0010.jpg?v=511f5968",
+    {
+      "src": "assets/wall/0008.jpg?v=bca5e16f",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0009.jpg?v=3561ddee",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0010.jpg?v=be832b03",
+      "date": "2026-11-27"
+    },
     {
       "src": "assets/wall/0011.mp4?v=fdddadb9",
-      "poster": "assets/wall/0011-poster.jpg?v=3fa8ccb9"
+      "poster": "assets/wall/0011-poster.jpg?v=dbf79b66",
+      "date": "2026-11-27"
     },
-    "assets/wall/0012.jpg?v=80b6654d",
-    "assets/wall/0013.jpg?v=1a643e95",
-    "assets/wall/0014.jpg?v=2dbb8ee8",
+    {
+      "src": "assets/wall/0012.jpg?v=0e537dd0",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0013.jpg?v=a494caeb",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0014.jpg?v=d37039d1",
+      "date": "2026-11-27"
+    },
     {
       "src": "assets/wall/0015.mp4?v=53fdcbe5",
-      "poster": "assets/wall/0015-poster.jpg?v=0d4b17bc"
+      "poster": "assets/wall/0015-poster.jpg?v=3cc18a93",
+      "date": "2026-11-27"
     },
-    "assets/wall/0016.jpg?v=5bdd1407",
-    "assets/wall/0017.jpg?v=9394a65f",
-    "assets/wall/0018.jpg?v=1ace406f",
+    {
+      "src": "assets/wall/0016.jpg?v=7396352c",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0017.jpg?v=bf7652de",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0018.jpg?v=99a48936",
+      "date": "2026-11-27"
+    },
     {
       "src": "assets/wall/0019.mp4?v=9108182c",
-      "poster": "assets/wall/0019-poster.jpg?v=6466efc8"
+      "poster": "assets/wall/0019-poster.jpg?v=7c7285a8",
+      "date": "2026-11-27"
     },
-    "assets/wall/0020.jpg?v=3ecf14dc",
-    "assets/wall/0021.jpg?v=34f4da16",
-    "assets/wall/0022.jpg?v=4dc9aa58",
+    {
+      "src": "assets/wall/0020.jpg?v=d7185e52",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0021.jpg?v=53e52c54",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0022.jpg?v=fb0994e1",
+      "date": "2026-11-27"
+    },
     {
       "src": "assets/wall/0023.mp4?v=86c0248e",
-      "poster": "assets/wall/0023-poster.jpg?v=c8db3f33"
+      "poster": "assets/wall/0023-poster.jpg?v=9e4a4b93",
+      "date": "2026-11-27"
     },
-    "assets/wall/0024.jpg?v=a61e846c",
-    "assets/wall/0025.jpg?v=5e4f238d",
-    "assets/wall/0026.jpg?v=f0fe5ca6",
-    "assets/wall/0027.jpg?v=17154cef"
+    {
+      "src": "assets/wall/0024.jpg?v=c95feddc",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0025.jpg?v=e055a12b",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0026.jpg?v=4be039b9",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0027.jpg?v=6c2ff009",
+      "date": "2026-11-27"
+    },
+    {
+      "src": "assets/wall/0028.jpg?v=91fc4a9b",
+      "date": "2026-12-04"
+    },
+    {
+      "src": "assets/wall/0029.jpg?v=aa128f70",
+      "date": "2026-12-04"
+    },
+    {
+      "src": "assets/wall/0030.jpg?v=f8081e71",
+      "date": "2026-12-04"
+    },
+    {
+      "src": "assets/wall/0031.jpg?v=21dfd1ec",
+      "date": "2026-12-04"
+    }
   ],
   "wallAlbums": [
     {
       "title": "Kochi Diaries",
       "items": [
-        "assets/wall/kochi-diaries/0002.jpg?v=4260ce01",
-        "assets/wall/kochi-diaries/0003.jpg?v=46a26d8a",
-        "assets/wall/kochi-diaries/0004.jpg?v=8ef767d8",
-        "assets/wall/kochi-diaries/0005.jpg?v=94e08f3e",
-        "assets/wall/kochi-diaries/0006.jpg?v=f7b76bf4",
-        "assets/wall/kochi-diaries/0007.jpg?v=e8463c84",
+        {
+          "src": "assets/wall/kochi-diaries/0002.jpg?v=2a2fe769",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0003.jpg?v=c8175d5e",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0004.jpg?v=2cd42ead",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0005.jpg?v=563229fc",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0006.jpg?v=87e00d05",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0007.jpg?v=eb21afb0",
+          "date": "2026-11-29"
+        },
         {
           "src": "assets/wall/kochi-diaries/0008.mp4?v=7ea9fa34",
-          "poster": "assets/wall/kochi-diaries/0008-poster.jpg?v=62612188"
+          "poster": "assets/wall/kochi-diaries/0008-poster.jpg?v=84ec3cc6",
+          "date": "2026-11-29"
         },
         {
           "src": "assets/wall/kochi-diaries/0009.jpg?v=cd9dac01",
           "date": "2026-11-28"
         },
-        "assets/wall/kochi-diaries/0010.jpg?v=64ee3e24",
-        "assets/wall/kochi-diaries/0011.jpg?v=0ed0970b",
-        "assets/wall/kochi-diaries/0012.jpg?v=5506d480",
-        "assets/wall/kochi-diaries/0013.jpg?v=8ca4f32c",
-        "assets/wall/kochi-diaries/0014.jpg?v=1798155f",
-        "assets/wall/kochi-diaries/0015.jpg?v=f54f3325",
-        "assets/wall/kochi-diaries/0016.jpg?v=938d1f59"
+        {
+          "src": "assets/wall/kochi-diaries/0010.jpg?v=79d5f8d1",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0011.jpg?v=ad5a76ab",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0012.jpg?v=68f1734b",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0013.jpg?v=8c319d72",
+          "date": "2026-11-29"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0014.jpg?v=b511eeb7",
+          "date": "2026-11-27"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0015.jpg?v=e7688b90",
+          "date": "2026-11-27"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0016.jpg?v=3d359f81",
+          "date": "2026-11-27"
+        },
+        {
+          "src": "assets/wall/kochi-diaries/0017.jpg?v=b2845ea4",
+          "date": "2026-12-04"
+        }
       ]
     }
   ],

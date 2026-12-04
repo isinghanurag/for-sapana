@@ -48,6 +48,7 @@ window.SITE = {
     { title: "Our First Date", icon: "🌹", comingSoon: true },
     { title: "Our First Trip", icon: "🏔️", comingSoon: true },
     { title: "Sunset Together", icon: "🌅", comingSoon: true },
+    { title: "Our First Kiss", icon: "💋", comingSoon: true },
   ],
 
   letter: {
