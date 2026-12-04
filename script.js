@@ -60,10 +60,12 @@
     letter: ((S.letter && S.letter.body) || []).length,
     moments: (S.happyMoments || []).length,
   };
+  const trips = S.trips || {};
+  Object.keys(trips).forEach((id) => (hasContent[id] = trips[id].length));
   const nav = $("nav");
   document.querySelectorAll("main > section").forEach((sec) => {
     const cfg = (S.sections || {})[sec.id] || {};
-    if (!hasContent[sec.id]) return sec.remove();
+    if (!hasContent[sec.id] && !cfg.empty) return sec.remove();
     const head = sec.querySelector(".section-head");
     if (head) head.append(el("span", "motif"), el("h2", null, cfg.title || ""), el("p", null, cfg.subtitle || ""));
     if (cfg.nav) {
@@ -190,15 +192,24 @@
     wallEl.append(hang);
   }
   (S.cuteWall || []).forEach((item) => hangOnWall($("photo-wall"), item));
-  // albums (assets/wall/<album>/) get their own heading and wall below the main one
-  let lastWall = $("photo-wall");
-  (S.wallAlbums || []).forEach((album) => {
+  // an album = titled heading + its own wall (wall subfolders and every trip folder)
+  const addAlbum = (afterEl, album) => {
     const head = el("div", "album-head reveal");
     head.append(el("span", "album-line"), el("h3", null, album.title), el("span", "album-line"));
     const wallEl = el("div", "photo-wall");
-    lastWall.after(head, wallEl);
-    lastWall = wallEl;
+    afterEl.after(head, wallEl);
     album.items.forEach((item) => hangOnWall(wallEl, item));
+    return wallEl;
+  };
+  (S.wallAlbums || []).reduce(addAlbum, $("photo-wall"));
+  document.querySelectorAll(".trip-section").forEach((sec) => {
+    const head = sec.querySelector(".section-head");
+    if ((trips[sec.id] || []).length) return trips[sec.id].reduce(addAlbum, head);
+    const empty = ((S.sections || {})[sec.id] || {}).empty || {};
+    const note = el("div", "trip-empty reveal");
+    note.append(el("span", "soon-icon", empty.icon || "✈️"), el("span", "soon-badge", "Coming Soon"));
+    if (empty.text && empty.text !== "Coming Soon") note.append(el("p", null, empty.text));
+    head.after(note);
   });
 
   // Fairy lights along the curved string (matches the SVG path in index.html)

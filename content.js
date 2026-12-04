@@ -2,6 +2,7 @@
 //
 //  • Special dates   → content/dates/   one .md file per date (copy an existing one)
 //  • Her Cuteness    → assets/wall/     drop any photo or video (JPG, PNG, HEIC, MP4, MOV …)
+//  • Trips           → assets/trips/our|her|his/<trip-name>/   one folder per trip
 //  • Shayari         → assets/shayari/  drop shayari pictures
 //
 // Push to GitHub and the site rebuilds itself: new files are optimised, cropped, numbered and
@@ -38,6 +39,10 @@ window.SITE = {
   sections: {
     dates:   { nav: "Our Dates",    title: "Our Special Dates", subtitle: "The days that changed everything" },
     cute:    { nav: "Her Cuteness", title: "Her Cuteness",      subtitle: "Our little wall of her adorable moods" },
+    // Trips: one folder per trip in assets/trips/our|her|his/. "empty" is shown until the first trip is added
+    ourTrips: { nav: "Trips", title: "Our Trips", subtitle: "Every road is better with you", empty: { icon: "🧳", text: "Our first trip together is on its way" } },
+    herTrips: { title: "Her Trips", subtitle: "Wherever she goes, she takes my heart along" },
+    hisTrips: { title: "His Trips", subtitle: "Places I've been, wishing you were there", empty: { icon: "🏔️", text: "Coming Soon" } },
     shayari: { nav: "Shayari",      title: "Shayari For You",   subtitle: "Words I wrote with your name in my heart" },
     letter:  { nav: "Letter" },
     moments: { nav: "Coming Soon",  title: "Our Happy Moments", subtitle: "Memories we are yet to make" },

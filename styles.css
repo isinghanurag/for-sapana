@@ -176,6 +176,7 @@ section { scroll-margin-top: 64px; }
 .bg-calm::before   { background-image: url("assets/bg/calm.jpg"); }
 .bg-snow::before   { background-image: url("assets/bg/snow.jpg"); }
 .bg-sunset::before { background-image: url("assets/bg/sunset.jpg"); }
+.bg-night::before  { background-image: url("assets/bg/night.jpg"); }
 /* light veil keeps cards readable on bright photos; dark veil for moody ones */
 .bg-forest::after { background: linear-gradient(180deg, var(--snow) 0%, rgba(251, 251, 254, .72) 14%, rgba(251, 251, 254, .6) 50%, rgba(251, 251, 254, .72) 86%, rgba(60, 40, 30, .35) 100%); }
 .bg-snow::after   { background: linear-gradient(180deg, rgba(40, 25, 18, .45) 0%, rgba(251, 251, 254, .55) 14%, rgba(251, 251, 254, .45) 86%, var(--snow) 100%); }
@@ -321,6 +322,14 @@ section { scroll-margin-top: 64px; }
 .album-head { display: flex; align-items: center; justify-content: center; gap: 1.2rem; max-width: 900px; margin: 5rem auto 2.5rem; }
 .album-head h3 { font-family: var(--font-script); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.4rem); color: #fff3e2; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); white-space: nowrap; }
 .album-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+.trip-section .section-head + .album-head { margin-top: 1rem; }
+.trip-empty {
+  width: min(340px, 100%); margin: 0 auto; padding: 2.6rem 1.5rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+  border-radius: 22px; border: 1px solid rgba(255, 255, 255, .6);
+  background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px);
+}
+.trip-empty p { font-family: var(--font-hand); font-size: 1.35rem; color: #fff; }
 .date-tag {
   position: absolute; top: -13px; left: 50%; z-index: 3; transform: translateX(-50%) rotate(-2deg);
   padding: .05rem .75rem; white-space: nowrap; border-radius: 3px;
