@@ -50,18 +50,18 @@ window.SITE = {
 
   // Coming Soon frames — once a moment happens, remove comingSoon and add photo / date / text
   happyMoments: [
+    { title: "Our First Meetup", icon: "☕", comingSoon: true },
     { title: "Our First Date", icon: "🌹", comingSoon: true },
     { title: "Our First Kiss", icon: "💋", comingSoon: true },
     { title: "Our First Trip", icon: "🏔️", comingSoon: true },
-    { title: "Sunset Together", icon: "🌅", comingSoon: true },
     { title: "Meeting Our Families", icon: "🙏", comingSoon: true },
     { title: "Our First Diwali Together", icon: "🪔", comingSoon: true },
+    { title: "Proposal Day", icon: "💝", comingSoon: true },
     { title: "Our Engagement", icon: "💍", comingSoon: true },
     { title: "Our Wedding Day", icon: "👰", comingSoon: true },
     { title: "Our Honeymoon", icon: "✈️", comingSoon: true },
     { title: "Our First Home", icon: "🏡", comingSoon: true },
     { title: "Our First Baby", icon: "👶", comingSoon: true },
-    { title: "Growing Old Together", icon: "👵👴", comingSoon: true },
   ],
 
   letter: {
