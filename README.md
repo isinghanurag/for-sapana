@@ -28,7 +28,7 @@ date: 2026-12-15
 The story, in as many lines as you like.
 ```
 
-To remove an item, delete its file. To reorder the wall, rename files (for example `0007.jpg` to `0030.jpg`).
+To remove an item, delete its file. Walls and trips show the newest photos first (by the date on each frame).
 
 The bot commits the processed files back, so run `git pull` before your next change.
 
