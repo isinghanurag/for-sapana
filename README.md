@@ -1,6 +1,6 @@
 # 🏔️ Our Love Story
 
-A mountain-themed love story website: a starry-night intro, real mountain photography, a timeline of special dates, a cosy log-cabin wall of photos and videos, shayari, a mountain-postcard love letter and background music.
+A mountain-themed love story website: a starry-night intro, real mountain photography, a timeline of special dates, a wall of photos and videos hung over a mountain lake, trip albums, shayari, a mountain-postcard love letter and background music.
 
 Pure HTML/CSS/JS. No build step and no dependencies.
 
@@ -64,3 +64,4 @@ Opening and intro backgrounds are from [Unsplash](https://unsplash.com) (free to
 - `assets/bg/calm.jpg`: Unsplash image `photo-1483728642387-6c3bdd6c93e5`
 - `assets/bg/snow.jpg`: Unsplash image `photo-1454496522488-7a8e488e8606`
 - `assets/bg/sunset.jpg`: Unsplash image `photo-1490791539531-102a1e0beb7b`
+- `assets/bg/lake.jpg`: Unsplash image `photo-1470770841072-f978cf4d019e`

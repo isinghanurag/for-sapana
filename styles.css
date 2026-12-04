@@ -177,6 +177,7 @@ section { scroll-margin-top: 64px; }
 .bg-snow::before   { background-image: url("assets/bg/snow.jpg"); }
 .bg-sunset::before { background-image: url("assets/bg/sunset.jpg"); }
 .bg-night::before  { background-image: url("assets/bg/night.jpg"); }
+.bg-lake::before   { background-image: url("assets/bg/lake.jpg"); }
 /* light veil keeps cards readable on bright photos; dark veil for moody ones */
 .bg-forest::after { background: linear-gradient(180deg, var(--snow) 0%, rgba(251, 251, 254, .72) 14%, rgba(251, 251, 254, .6) 50%, rgba(251, 251, 254, .72) 86%, rgba(60, 40, 30, .35) 100%); }
 .bg-snow::after   { background: linear-gradient(180deg, rgba(40, 25, 18, .45) 0%, rgba(251, 251, 254, .55) 14%, rgba(251, 251, 254, .45) 86%, var(--snow) 100%); }
@@ -225,7 +226,13 @@ section { scroll-margin-top: 64px; }
 /* ---------- Coming Soon moments ---------- */
 .moments { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
 .moments > * { flex: 0 1 250px; }
-@media (max-width: 600px) { .moments > * { flex-basis: 100%; max-width: 340px; } }
+@media (max-width: 600px) {
+  .moments { gap: 1.4rem .9rem; }
+  .moments > * { flex-basis: calc(50% - .45rem); }
+  .moments .soon-badge { font-size: 1.15rem; padding: .05rem .7rem; white-space: nowrap; }
+  .moments .soon-icon { font-size: 2.3rem; }
+  .moments .jharokha h3 { font-size: 1.02rem; margin-top: .8rem; }
+}
 .jharokha { text-align: center; filter: drop-shadow(0 18px 26px rgba(42, 47, 90, .18)); }
 .jharokha .frame {
   position: relative; aspect-ratio: 3 / 4; overflow: hidden;
@@ -258,26 +265,12 @@ section { scroll-margin-top: 64px; }
 .shayari-card img { width: 100%; border-radius: 14px; display: block; }
 .shayari-card figcaption { text-align: center; font-family: var(--font-hand); color: var(--navy); margin-top: .6rem; }
 
-/* ---------- Her Cuteness: cosy log-cabin wall ---------- */
-.wall-section {
-  position: relative; padding: 7rem 1.5rem 6rem;
-  background:
-    radial-gradient(ellipse at 50% 30%, rgba(255, 210, 150, .22), transparent 60%),
-    repeating-linear-gradient(180deg, transparent 0 58px, rgba(40, 20, 10, .45) 58px 60px, rgba(255, 220, 180, .08) 60px 62px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 3px, transparent 3px 11px),
-    linear-gradient(180deg, #7a5236, #5c3b26);
-  box-shadow: inset 0 30px 50px -30px rgba(0, 0, 0, .5), inset 0 -30px 50px -30px rgba(0, 0, 0, .5);
-}
-.wall-section .section-head h2 { color: #fff3e2; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
-.wall-section .section-head p { color: var(--gold-light); }
-.wall-section .motif { filter: brightness(2.2) saturate(.4); }
-.wall-section::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px;
-  background: linear-gradient(180deg, #4a2f1e, #34200f); box-shadow: 0 -2px 0 rgba(243, 223, 174, .4);
-}
+/* ---------- Her Cuteness: frames hung over a mountain lake ---------- */
+.wall-section { padding: 7rem 1.5rem 6rem; }
+.wall-section .fairy-lights { max-width: none; }
 .fairy-lights { position: absolute; top: 0; left: 0; right: 0; height: 60px; }
 .fairy-lights svg { width: 100%; height: 100%; display: block; }
-.fairy-lights path { stroke: #2d1b10 !important; }
+.fairy-lights path { stroke: rgba(233, 216, 184, .7) !important; }
 .bulbs { position: absolute; inset: 0; }
 .bulb {
   position: absolute; width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
