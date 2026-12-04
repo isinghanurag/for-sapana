@@ -27,11 +27,20 @@ window.SITE_DATA = {
     }
   ],
   "cuteWall": [
-    "assets/wall/0001.jpg?v=9982f0ec",
+    {
+      "src": "assets/wall/0001.jpg?v=3839b4fb",
+      "date": "2026-11-28"
+    },
     "assets/wall/0002.jpg?v=35d24f21",
-    "assets/wall/0003.jpg?v=ad4f176b",
+    {
+      "src": "assets/wall/0003.jpg?v=bacac019",
+      "date": "2026-11-23"
+    },
     "assets/wall/0004.jpg?v=34e3415d",
-    "assets/wall/0006.jpg?v=1c02f705",
+    {
+      "src": "assets/wall/0006.jpg?v=62012c0e",
+      "date": "2026-11-22"
+    },
     "assets/wall/0008.jpg?v=64bdfc84",
     "assets/wall/0009.jpg?v=5a0626cb",
     "assets/wall/0010.jpg?v=511f5968",
@@ -79,7 +88,10 @@ window.SITE_DATA = {
           "src": "assets/wall/kochi-diaries/0008.mp4?v=7ea9fa34",
           "poster": "assets/wall/kochi-diaries/0008-poster.jpg?v=62612188"
         },
-        "assets/wall/kochi-diaries/0009.jpg?v=d9269eb4",
+        {
+          "src": "assets/wall/kochi-diaries/0009.jpg?v=cd9dac01",
+          "date": "2026-11-28"
+        },
         "assets/wall/kochi-diaries/0010.jpg?v=64ee3e24",
         "assets/wall/kochi-diaries/0011.jpg?v=0ed0970b",
         "assets/wall/kochi-diaries/0012.jpg?v=5506d480",

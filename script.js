@@ -184,6 +184,7 @@
     const frame = el("div", "wall-frame");
     mat.append(pic);
     frame.append(mat);
+    if (m.date) frame.append(el("span", "date-tag", fmt(m.date)));
     hang.append(el("span", "nail"), wire, frame);
     if (m.caption) hang.append(el("figcaption", "tag", m.caption));
     wallEl.append(hang);
