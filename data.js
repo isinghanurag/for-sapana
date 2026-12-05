@@ -36,7 +36,7 @@ window.SITE_DATA = {
       "date": "2026-12-05"
     },
     {
-      "src": "assets/wall/0032.jpg?v=1b747c01",
+      "src": "assets/wall/0032.jpg?v=81efa156",
       "date": "2026-12-05"
     },
     {
