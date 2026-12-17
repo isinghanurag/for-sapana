@@ -281,7 +281,54 @@ window.SITE_DATA = {
         ]
       }
     ],
-    "hisTrips": []
+    "hisTrips": [
+      {
+        "title": "Phuket Diaries",
+        "items": [
+          {
+            "src": "assets/trips/his/phuket-diaries/0010.jpg?v=391f3422",
+            "date": "2026-12-13"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0009.jpg?v=838049bf",
+            "date": "2026-12-13"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0008.jpg?v=61cf1826",
+            "date": "2026-12-13"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0007.jpg?v=08cf844e",
+            "date": "2026-12-13"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0006.jpg?v=19a43cb4",
+            "date": "2026-12-13"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0005.jpg?v=4db41f89",
+            "date": "2026-12-12"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0004.jpg?v=e250901f",
+            "date": "2026-12-12"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0003.mp4?v=c753213d",
+            "poster": "assets/trips/his/phuket-diaries/0003-poster.jpg?v=480bc222",
+            "date": "2026-12-12"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0002.jpg?v=d7dd01b4",
+            "date": "2026-12-12"
+          },
+          {
+            "src": "assets/trips/his/phuket-diaries/0001.jpg?v=904bce2d",
+            "date": "2026-12-12"
+          }
+        ]
+      }
+    ]
   },
   "shayaris": [
     "assets/shayari/0001.jpg?v=91de64ff",
