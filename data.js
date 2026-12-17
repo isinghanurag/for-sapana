@@ -294,7 +294,7 @@ window.SITE_DATA = {
             "date": "2026-12-13"
           },
           {
-            "src": "assets/trips/his/phuket-diaries/0008.jpg?v=61cf1826",
+            "src": "assets/trips/his/phuket-diaries/0008.jpg?v=4c266d6e",
             "date": "2026-12-13"
           },
           {
@@ -306,7 +306,7 @@ window.SITE_DATA = {
             "date": "2026-12-13"
           },
           {
-            "src": "assets/trips/his/phuket-diaries/0005.jpg?v=4db41f89",
+            "src": "assets/trips/his/phuket-diaries/0005.jpg?v=2973016e",
             "date": "2026-12-12"
           },
           {
