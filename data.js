@@ -302,11 +302,7 @@ window.SITE_DATA = {
             "date": "2026-12-13"
           },
           {
-            "src": "assets/trips/his/phuket-diaries/0006.jpg?v=19a43cb4",
-            "date": "2026-12-13"
-          },
-          {
-            "src": "assets/trips/his/phuket-diaries/0005.jpg?v=2973016e",
+            "src": "assets/trips/his/phuket-diaries/0005.jpg?v=4db41f89",
             "date": "2026-12-12"
           },
           {
