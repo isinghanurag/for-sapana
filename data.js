@@ -28,6 +28,18 @@ window.SITE_DATA = {
   ],
   "cuteWall": [
     {
+      "src": "assets/wall/0038.jpg?v=6987060d",
+      "date": "2026-12-11"
+    },
+    {
+      "src": "assets/wall/0037.jpg?v=ec95cd24",
+      "date": "2026-12-08"
+    },
+    {
+      "src": "assets/wall/0036.jpg?v=03c8ef9e",
+      "date": "2026-12-08"
+    },
+    {
       "src": "assets/wall/0035.jpg?v=454f0aaf",
       "date": "2026-12-05"
     },
@@ -164,7 +176,33 @@ window.SITE_DATA = {
       "date": "2026-11-22"
     }
   ],
-  "wallAlbums": [],
+  "wallAlbums": [
+    {
+      "title": "Cousin's Marriage",
+      "items": [
+        {
+          "src": "assets/wall/cousins-marriage/0005.jpg?v=08da7b57",
+          "date": "2026-12-11"
+        },
+        {
+          "src": "assets/wall/cousins-marriage/0004.jpg?v=94af5b61",
+          "date": "2026-12-11"
+        },
+        {
+          "src": "assets/wall/cousins-marriage/0003.jpg?v=39dbf5db",
+          "date": "2026-12-11"
+        },
+        {
+          "src": "assets/wall/cousins-marriage/0002.jpg?v=0f3a91c2",
+          "date": "2026-12-11"
+        },
+        {
+          "src": "assets/wall/cousins-marriage/0001.jpg?v=0935bde5",
+          "date": "2026-12-11"
+        }
+      ]
+    }
+  ],
   "trips": {
     "ourTrips": [],
     "herTrips": [
@@ -174,6 +212,10 @@ window.SITE_DATA = {
           {
             "src": "assets/trips/her/kochi-diaries/0017.jpg?v=b2845ea4",
             "date": "2026-12-04"
+          },
+          {
+            "src": "assets/trips/her/kochi-diaries/0018.jpg?v=0631149f",
+            "date": "2026-11-29"
           },
           {
             "src": "assets/trips/her/kochi-diaries/0013.jpg?v=8c319d72",

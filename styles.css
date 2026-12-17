@@ -305,6 +305,7 @@ section { scroll-margin-top: 64px; }
 .hang.round .pic, .hang.round .wall-frame, .hang.round .mat { border-radius: 50%; }
 .hang.round .pic { aspect-ratio: 1; }
 .hang.round { width: 210px; }
+.hang.wide, .hang.wide:nth-child(n) { width: 420px; }
 .wall-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .wall-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .video-badge {
@@ -531,6 +532,7 @@ body.locked { overflow: hidden; }
   .timeline li, .timeline li:nth-child(even), .timeline li:nth-child(odd) { width: 100%; left: 0; padding: 0 0 3rem 4.6rem; }
   .timeline li:nth-child(odd) .dot, .timeline li:nth-child(even) .dot { left: 0; right: auto; }
   .hang, .hang:nth-child(n) { width: 70vw; max-width: 260px; margin-top: 0; }
+  .hang.wide, .hang.wide:nth-child(n) { width: 88vw; max-width: 380px; }
   .paper { padding: 3.6rem 1.4rem 2.4rem; }
   .letter-body h2 { padding-right: 70px; }
   .stamp { width: 56px; height: 66px; right: 12px; }

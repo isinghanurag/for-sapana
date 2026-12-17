@@ -4,7 +4,8 @@ you can also run it locally:  python3 tools/build.py
 
   assets/wall/      Drop any photo/video here (JPG, PNG, HEIC, MP4, MOV …). New files are
                     optimised — photos face-centred and cropped to the next frame shape (every
-                    3rd frame round, the rest 4:5), videos converted to web-friendly MP4 with a
+                    3rd frame round, the rest 4:5; landscape photos are kept whole in a wide frame),
+                    videos converted to web-friendly MP4 with a
                     poster — then renamed 0001.jpg, 0002.mp4 …  The wall shows the newest first.
                     Each photo shows a date on top of its frame: put one at the start of the file name
                     ("2026-11-20 beach.jpg") to choose it, else the date the camera recorded is used,
@@ -252,9 +253,15 @@ def process_wall(folder):
             stamp_date(dest.with_name(f"{dest.stem}-poster.jpg"), date)  # a video's date lives in its poster
             print(f"{label}  {src.name} -> {dest.name} (video, {dest.stat().st_size / 1e6:.1f} MB{when})")
         else:
-            square = (n - 1) % 3 == 1  # keeps the rect / round / rect rhythm of the wall
-            img, found = face_crop(load_photo(src), square)
+            photo = load_photo(src)
             dest = folder / f"{n:04d}.jpg"
+            if photo.width > photo.height * 1.15:  # landscape (e.g. group shots): keep everyone, wide frame
+                photo.save(dest, quality=85, optimize=True, exif=exif_with(date))
+                print(f"{label}  {src.name} -> {dest.name} (wide, uncropped{when})")
+                src.unlink()
+                continue
+            square = (n - 1) % 3 == 1  # keeps the rect / round / rect rhythm of the wall
+            img, found = face_crop(photo, square)
             img.save(dest, quality=85, optimize=True, exif=exif_with(date))
             print(f"{label}  {src.name} -> {dest.name} ({'round' if square else 'rect'}, "
                   f"{'face-centred' if found else 'centre-cropped'}{when})")

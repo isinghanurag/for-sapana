@@ -177,7 +177,16 @@
       // square photos hang in round frames unless the item says otherwise
       if (m.round !== undefined) setRound(!!m.round);
       else {
-        const detect = () => img.naturalWidth && setRound(img.naturalWidth === img.naturalHeight);
+        const detect = () => {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          if (!w) return;
+          setRound(w === h);
+          // landscape photos (e.g. group shots) hang in a wide frame instead of being cropped
+          if (w > h * 1.15) {
+            hang.classList.add("wide");
+            pic.style.aspectRatio = `${w} / ${h}`;
+          }
+        };
         img.complete ? detect() : img.addEventListener("load", detect, { once: true });
       }
     }
