@@ -33,7 +33,7 @@ window.SITE = {
 
   // Background music — audio only (hidden YouTube player). Plays the full song on repeat;
   // add start/end (in seconds) to loop just one part, e.g. start: 30, end: 105
-  music: { title: "Aaoge Jab Tum", artist: "Ustad Rashid Khan", youtubeId: "WPwTPhFMm3k" },
+  music: { title: "Abhi Saans Lene Ki Fursat Nahin", artist: "Sonu Nigam & Alka Yagnik", youtubeId: "awlgi5249i0" },
 
   // Section headings and their menu labels (sections appear in the order they're written in index.html)
   sections: {
