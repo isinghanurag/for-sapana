@@ -28,6 +28,14 @@ window.SITE_DATA = {
   ],
   "cuteWall": [
     {
+      "src": "assets/wall/0040.jpg?v=fe7e0810",
+      "date": "2026-12-18"
+    },
+    {
+      "src": "assets/wall/0039.jpg?v=b5d0e4ef",
+      "date": "2026-12-18"
+    },
+    {
       "src": "assets/wall/0038.jpg?v=9c2996d2",
       "date": "2026-12-14"
     },

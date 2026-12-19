@@ -185,7 +185,7 @@
           if (w > h * 1.15) {
             hang.classList.add("wide");
             pic.style.aspectRatio = `${w} / ${h}`;
-          }
+          } else if (h > w * 1.4) pic.style.aspectRatio = `${w} / ${h}`; // full-length photos get a taller frame
         };
         img.complete ? detect() : img.addEventListener("load", detect, { once: true });
       }
