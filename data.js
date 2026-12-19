@@ -337,6 +337,7 @@ window.SITE_DATA = {
   "shayaris": [
     "assets/shayari/0001.jpg?v=91de64ff",
     "assets/shayari/0002.jpg?v=c8056a2f",
-    "assets/shayari/0003.jpg?v=4cf8276e"
+    "assets/shayari/0003.jpg?v=4cf8276e",
+    "assets/shayari/0004.jpg?v=236bdb2e"
   ]
 };
