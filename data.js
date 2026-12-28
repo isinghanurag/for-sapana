@@ -222,6 +222,10 @@ window.SITE_DATA = {
         "title": "Dec'26 Bhopal Diaries",
         "items": [
           {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0010.jpg?v=420dd0a3",
+            "date": "2026-12-25"
+          },
+          {
             "src": "assets/trips/her/bhopal-diaries-dec26/0009.jpg?v=ce9e2fc1",
             "date": "2026-12-25"
           },
