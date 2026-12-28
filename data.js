@@ -347,7 +347,7 @@ window.SITE_DATA = {
             "date": "2026-12-25"
           },
           {
-            "src": "assets/trips/his/first-gift/0002.jpg?v=0554d074",
+            "src": "assets/trips/his/first-gift/0002.jpg?v=0fe10010",
             "date": "2026-12-25"
           },
           {
@@ -404,6 +404,7 @@ window.SITE_DATA = {
     "assets/shayari/0001.jpg?v=91de64ff",
     "assets/shayari/0002.jpg?v=c8056a2f",
     "assets/shayari/0003.jpg?v=4cf8276e",
-    "assets/shayari/0004.jpg?v=236bdb2e"
+    "assets/shayari/0004.jpg?v=236bdb2e",
+    "assets/shayari/0005.jpg?v=34169a74"
   ]
 };
