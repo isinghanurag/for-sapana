@@ -28,6 +28,10 @@ window.SITE_DATA = {
   ],
   "cuteWall": [
     {
+      "src": "assets/wall/0041.jpg?v=d980e3e5",
+      "date": "2026-12-27"
+    },
+    {
       "src": "assets/wall/0040.jpg?v=fe7e0810",
       "date": "2026-12-18"
     },
@@ -215,6 +219,51 @@ window.SITE_DATA = {
     "ourTrips": [],
     "herTrips": [
       {
+        "title": "Dec'26 Bhopal Diaries",
+        "items": [
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0010.jpg?v=420dd0a3",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0009.jpg?v=ce9e2fc1",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0008.jpg?v=34782471",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0007.jpg?v=980c49a4",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0006.jpg?v=4d2fc340",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0005.jpg?v=df68fd1a",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0004.jpg?v=a152aa4f",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0003.jpg?v=deae7611",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0002.jpg?v=6c4750cf",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/her/bhopal-diaries-dec26/0001.jpg?v=f2fdf2bd",
+            "date": "2026-12-25"
+          }
+        ]
+      },
+      {
         "title": "Kochi Diaries",
         "items": [
           {
@@ -290,6 +339,23 @@ window.SITE_DATA = {
       }
     ],
     "hisTrips": [
+      {
+        "title": "Her First Gift To Me",
+        "items": [
+          {
+            "src": "assets/trips/his/first-gift/0003.jpg?v=520c4a5c",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/his/first-gift/0002.jpg?v=0554d074",
+            "date": "2026-12-25"
+          },
+          {
+            "src": "assets/trips/his/first-gift/0001.jpg?v=8d553a07",
+            "date": "2026-12-25"
+          }
+        ]
+      },
       {
         "title": "Phuket Diaries",
         "items": [
