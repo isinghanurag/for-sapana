@@ -222,19 +222,11 @@ window.SITE_DATA = {
         "title": "Dec'26 Bhopal Diaries",
         "items": [
           {
-            "src": "assets/trips/her/bhopal-diaries-dec26/0010.jpg?v=420dd0a3",
-            "date": "2026-12-25"
-          },
-          {
             "src": "assets/trips/her/bhopal-diaries-dec26/0009.jpg?v=ce9e2fc1",
             "date": "2026-12-25"
           },
           {
             "src": "assets/trips/her/bhopal-diaries-dec26/0008.jpg?v=34782471",
-            "date": "2026-12-25"
-          },
-          {
-            "src": "assets/trips/her/bhopal-diaries-dec26/0007.jpg?v=980c49a4",
             "date": "2026-12-25"
           },
           {
@@ -247,10 +239,6 @@ window.SITE_DATA = {
           },
           {
             "src": "assets/trips/her/bhopal-diaries-dec26/0004.jpg?v=a152aa4f",
-            "date": "2026-12-25"
-          },
-          {
-            "src": "assets/trips/her/bhopal-diaries-dec26/0003.jpg?v=deae7611",
             "date": "2026-12-25"
           },
           {
