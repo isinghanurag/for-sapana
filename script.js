@@ -371,6 +371,24 @@
     unlock();
   }
 
+  // Temporary apology cover on top of everything; a tap fades it to reveal the opening screen
+  if (S.apology) {
+    document.body.classList.add("locked");
+    const cover = el("div", "apology");
+    cover.setAttribute("role", "dialog");
+    cover.setAttribute("aria-label", S.apology.title);
+    const btn = el("button", "apology-btn");
+    btn.type = "button";
+    btn.append(el("span", "apology-title", S.apology.title), el("span", "apology-hint", S.apology.hint || ""));
+    cover.append(btn);
+    document.body.prepend(cover);
+    btn.addEventListener("click", () => {
+      cover.classList.add("gone");
+      if (!S.intro) unlock();
+      setTimeout(() => cover.remove(), 1400);
+    });
+  }
+
   // ---------- Effects: sparkle trail, tap hearts, falling snow/petals ----------
   const sparkles = $("sparkles");
   const spawn = (x, y, cls, txt) => {

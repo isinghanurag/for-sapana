@@ -17,6 +17,9 @@ window.SITE = {
   // Opening screen shown before the site opens (her tap also starts the music)
   intro: { line: "For", name: "Sapana", hint: "tap to open my heart ♡" },
 
+  // Temporary cover shown before the opening screen. Delete this line to take it down.
+  apology: { title: "SORRY", hint: "tap ♡" },
+
   // Title card on the first page
   hero: {
     greeting: "~ This is for you - Mera Baacha! ~",

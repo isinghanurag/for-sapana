@@ -476,6 +476,24 @@ body.locked { overflow: hidden; }
 .intro-hint { font-family: var(--font-hand); font-size: 1.4rem; color: var(--rose); animation: hint-glow 2.4s ease-in-out infinite; }
 @keyframes hint-glow { 50% { opacity: .55; } }
 .intro.open .medallion { opacity: 0; transform: scale(.7); transition: opacity .7s, transform .9s ease-in; }
+/* Temporary apology cover (content.js → apology) */
+.apology {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #2a2f5a 0%, #10132c 70%);
+  transition: opacity 1.2s ease, transform 1.4s ease;
+}
+.apology.gone { opacity: 0; transform: scale(1.08); pointer-events: none; }
+.apology-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
+  background: none; border: 0; cursor: pointer; font: inherit; padding: 2rem;
+}
+.apology-title {
+  font-family: var(--font-title); font-weight: 400; letter-spacing: .35em; padding-left: .35em;
+  font-size: clamp(3.4rem, 15vw, 7rem); color: #fff4f6;
+  text-shadow: 0 0 24px rgba(243, 182, 195, .7), 0 0 60px rgba(243, 182, 195, .35);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+.apology-hint { font-family: var(--font-hand); font-size: 1.5rem; color: var(--gold-light); animation: hint-glow 2.4s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.03); } }
 .intro::before {
   content: ""; position: absolute; inset: 0;
@@ -545,5 +563,5 @@ body.locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; translate: 0 0; }
-  .intro.open { display: none; }
+  .intro.open, .apology.gone { display: none; }
 }
