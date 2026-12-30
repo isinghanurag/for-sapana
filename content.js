@@ -18,7 +18,7 @@ window.SITE = {
   intro: { line: "For", name: "Sapana", hint: "tap to open my heart ♡" },
 
   // Temporary cover shown before the opening screen. Delete this line to take it down.
-  apology: { title: "SORRY", hint: "tap ♡" },
+  apology: { title: "SORRY BAACHA!", hint: "tap ♡" },
 
   // Title card on the first page
   hero: {

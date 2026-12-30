@@ -488,8 +488,8 @@ body.locked { overflow: hidden; }
   background: none; border: 0; cursor: pointer; font: inherit; padding: 2rem;
 }
 .apology-title {
-  font-family: var(--font-title); font-weight: 400; letter-spacing: .35em; padding-left: .35em;
-  font-size: clamp(3.4rem, 15vw, 7rem); color: #fff4f6;
+  font-family: var(--font-title); font-weight: 400; letter-spacing: .25em; padding-left: .25em;
+  font-size: clamp(2.8rem, 12vw, 6rem); line-height: 1.2; text-align: center; color: #fff4f6;
   text-shadow: 0 0 24px rgba(243, 182, 195, .7), 0 0 60px rgba(243, 182, 195, .35);
   animation: breathe 3.2s ease-in-out infinite;
 }
