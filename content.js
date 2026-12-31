@@ -17,8 +17,20 @@ window.SITE = {
   // Opening screen shown before the site opens (her tap also starts the music)
   intro: { line: "For", name: "Sapana", hint: "tap to open my heart ♡" },
 
-  // Temporary cover shown before the opening screen. Delete this line to take it down.
-  apology: { title: "SORRY BAACHA!", hint: "tap ♡" },
+  // Temporary New Year film shown before the opening screen. Delete this block to take it down.
+  newYear: {
+    title: "Happy New Year",
+    year: "2027",
+    name: "Sapana",
+    note: [
+      "2026 gave me you.",
+      "2027 is ours to write —",
+      "more laughs, more chapar chapar, a little less gussa,",
+      "and a lifetime of us.",
+    ],
+    sign: "— Your Chu-kundaar",
+    hint: "tap to begin ♡",
+  },
 
   // Title card on the first page
   hero: {

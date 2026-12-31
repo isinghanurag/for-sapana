@@ -371,22 +371,156 @@
     unlock();
   }
 
-  // Temporary apology cover on top of everything; a tap fades it to reveal the opening screen
-  if (S.apology) {
+  // ---------- New Year film (content.js → newYear): plays on top of the opening screen ----------
+  if (S.newYear) {
+    const NY = S.newYear;
     document.body.classList.add("locked");
-    const cover = el("div", "apology");
+    const cover = el("div", "ny");
     cover.setAttribute("role", "dialog");
-    cover.setAttribute("aria-label", S.apology.title);
-    const btn = el("button", "apology-btn");
-    btn.type = "button";
-    btn.append(el("span", "apology-title", S.apology.title), el("span", "apology-hint", S.apology.hint || ""));
-    cover.append(btn);
+    cover.setAttribute("aria-label", `${NY.title} ${NY.year}`);
+    const canvas = el("canvas", "ny-fx");
+    const lanterns = el("div", "ny-lanterns");
+    const stage = el("div", "ny-stage");
+    const title = el("p", "ny-title", NY.title);
+    const year = el("p", "ny-year", NY.year);
+    const name = el("p", "ny-name", NY.name);
+    const note = el("div", "ny-note");
+    const lines = (NY.note || []).map((t) => el("p", "ny-line", t));
+    note.append(...lines);
+    if (NY.sign) lines.push(note.appendChild(el("p", "ny-sign", NY.sign)));
+    const hint = el("button", "ny-hint", NY.hint || "tap to begin ♡");
+    hint.type = "button";
+    const skip = el("button", "ny-skip", "skip");
+    skip.type = "button";
+    stage.append(title, year, name, note, hint);
+    cover.append(canvas, lanterns, stage, skip);
     document.body.prepend(cover);
-    btn.addEventListener("click", () => {
+
+    // Fireworks: rockets rise and burst into warm, classy colours
+    const ctx = canvas.getContext("2d");
+    const PALETTE = ["#f3dfae", "#ffd27a", "#f6b7c6", "#ffe9f0", "#e9b872", "#fff6e0", "#d98fa3"];
+    let W = 0, H = 0, DPR = 1, raf = 0, alive = true;
+    const rockets = [], sparks = [], flashes = [];
+    const size = () => {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width = innerWidth * DPR;
+      H = canvas.height = innerHeight * DPR;
+    };
+    size();
+    addEventListener("resize", size);
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const launch = (x = rand(0.12, 0.88)) => {
+      const ty = rand(0.12, 0.45) * H;
+      rockets.push({ x: x * W, y: H, vy: -Math.sqrt(2 * 0.05 * DPR * (H - ty)) * 1.02, ty, color: PALETTE[(Math.random() * PALETTE.length) | 0] });
+    };
+    const explode = (r) => {
+      const willow = Math.random() < 0.3;
+      const n = willow ? 110 : 90;
+      const speed = (willow ? 3.4 : 4.6) * DPR * Math.min(1.5, Math.max(1, W / (900 * DPR)));
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + rand(-0.05, 0.05);
+        const v = speed * rand(0.35, 1);
+        sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1,
+          decay: willow ? rand(0.006, 0.01) : rand(0.012, 0.02), color: willow ? "#f3d08a" : (Math.random() < 0.8 ? r.color : "#fff6e0"),
+          g: willow ? 0.03 : 0.045 });
+      }
+      flashes.push({ x: r.x, y: r.y, life: 1 });
+    };
+    const frame = () => {
+      if (!alive) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        const f = flashes[i];
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 140 * DPR);
+        g.addColorStop(0, `rgba(255,236,200,${0.35 * f.life})`);
+        g.addColorStop(1, "rgba(255,236,200,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(f.x - 140 * DPR, f.y - 140 * DPR, 280 * DPR, 280 * DPR);
+        if ((f.life -= 0.06) <= 0) flashes.splice(i, 1);
+      }
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.y += r.vy;
+        r.vy += 0.05 * DPR;
+        ctx.strokeStyle = "rgba(255,230,190,.9)";
+        ctx.lineWidth = 2 * DPR;
+        ctx.beginPath();
+        ctx.moveTo(r.x, r.y);
+        ctx.lineTo(r.x, r.y - r.vy * 4);
+        ctx.stroke();
+        if (r.vy >= -0.5 || r.y <= r.ty) {
+          explode(r);
+          rockets.splice(i, 1);
+        }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + p.g * DPR;
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 2.4 * DPR;
+        ctx.beginPath();
+        ctx.moveTo(p.px - p.vx * 2, p.py - p.vy * 2);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        if ((p.life -= p.decay) <= 0) sparks.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    };
+
+    // Sky lanterns drifting up: [left %, delay s, size, duration s]
+    const addLanterns = () => {
+      for (let i = 0; i < 16; i++) {
+        const l = el("span", "ny-lantern");
+        l.style.cssText = `--x:${rand(4, 94)}%;--d:${rand(0, 9)}s;--s:${rand(0.55, 1.15)};--t:${rand(13, 20)}s;--sway:${rand(-30, 30)}px`;
+        lanterns.append(l);
+      }
+    };
+
+    // The film's timeline
+    const timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const show = (node) => node.classList.add("in");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      [title, year, name, ...lines, hint].forEach(show);
+    } else {
+      at(500, () => show(title));
+      at(1500, () => show(year));
+      at(2700, () => show(name));
+      at(3300, () => { raf = requestAnimationFrame(frame); launch(0.3); });
+      [3700, 4100, 4500, 5000, 5300, 5700, 6200, 6500, 7000, 7400, 7900, 8300].forEach((t) => at(t, () => launch()));
+      at(5000, () => launch(0.5));
+      at(5200, addLanterns);
+      lines.forEach((line, i) => at(7600 + i * 1100, () => show(line)));
+      const done = 7600 + lines.length * 1100 + 300;
+      at(done, () => [0.2, 0.35, 0.5, 0.65, 0.8].forEach((x, i) => setTimeout(() => alive && launch(x), i * 120)));
+      at(done + 600, () => show(hint));
+      // gentle fireworks keep going while she reads
+      at(done + 2000, () => timers.push(setInterval(() => launch(), 1600)));
+    }
+
+    const close = () => {
+      if (cover.classList.contains("gone")) return;
       cover.classList.add("gone");
       if (!S.intro) unlock();
-      setTimeout(() => cover.remove(), 1400);
-    });
+      setTimeout(() => {
+        alive = false;
+        cancelAnimationFrame(raf);
+        timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
+        removeEventListener("resize", size);
+        cover.remove();
+      }, 1500);
+    };
+    hint.addEventListener("click", close);
+    skip.addEventListener("click", close);
   }
 
   // ---------- Effects: sparkle trail, tap hearts, falling snow/petals ----------
