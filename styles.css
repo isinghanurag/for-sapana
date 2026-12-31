@@ -580,16 +580,16 @@ body.locked { overflow: hidden; }
   background: #f6d6dd; color: var(--rose); font-size: .95rem; border: 2px dashed #fffaf2; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); transform: rotate(8deg);
 }
 /* scene 4: wishes */
-.ny-wishes { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-direction: column; gap: 1.1rem; counter-reset: wish; }
+.ny-wishes { list-style: none; padding: 0; margin: .2rem 0 0; display: flex; flex-direction: column; gap: .75rem; counter-reset: wish; }
 .ny-wish {
-  display: flex; align-items: center; gap: 1rem; min-width: min(340px, 86vw); padding: .75rem 1.3rem .75rem .9rem; text-align: left;
+  display: flex; align-items: center; gap: 1rem; min-width: min(340px, 86vw); padding: .55rem 1.2rem .55rem .7rem; text-align: left;
   border-radius: 40px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(243, 223, 174, .45); backdrop-filter: blur(6px);
   box-shadow: 0 0 24px rgba(243, 210, 140, .15);
 }
 .ny-wish.in { animation: ny-pop-in .9s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes ny-pop-in { from { transform: scale(.6); } }
-.ny-wish-icon { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-size: 1.35rem; background: rgba(243, 223, 174, .18); }
-.ny-wish-text { font-family: var(--font-body); font-weight: 500; font-size: clamp(1.2rem, 4.8vw, 1.5rem); color: #fff; }
+.ny-wish-icon { display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; font-size: 1.35rem; background: rgba(243, 223, 174, .18); }
+.ny-wish-text { font-family: var(--font-body); font-weight: 500; font-size: clamp(1.1rem, 4.5vw, 1.45rem); color: #fff; }
 .ny-wish-text::before { counter-increment: wish; content: counter(wish) ".  "; color: var(--gold-light); font-family: var(--font-cine); font-size: .8em; }
 /* scene 5: I love you */
 .ny-heart { font-size: clamp(3rem, 12vw, 4.4rem); color: #f19ab0; text-shadow: 0 0 24px rgba(241, 154, 176, .9); }

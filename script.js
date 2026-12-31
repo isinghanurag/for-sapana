@@ -607,7 +607,7 @@
     };
     const volley = (xs, gap = 140) => xs.forEach((x, i) => at(i * gap, () => launch(x)));
     // one firework per item; the item appears as it bursts
-    const burstEach = (items, onEach, after) => {
+    const burstEach = (items, onEach, after, dwell) => {
       const t = token;
       const step = (k) => {
         if (t !== token) return;
@@ -615,7 +615,7 @@
         launch(rand(0.38, 0.62), rand(0.2, 0.28), () => {
           if (t !== token) return;
           onEach(k);
-          at(2500, () => step(k + 1));
+          at(dwell, () => step(k + 1));
         });
       };
       step(0);
@@ -647,7 +647,7 @@
         addLanterns();
         at(200, () => show(bHead));
         show(pops);
-        at(600, () => burstEach(blessings, (k) => { if (k) hide(blessings[k - 1]); show(blessings[k]); }, () => at(900, () => go(2))));
+        at(600, () => burstEach(blessings, (k) => { if (k) hide(blessings[k - 1]); show(blessings[k]); }, () => at(900, () => go(2)), 4500));
       },
       () => {
         at(200, () => show(pHead));
@@ -658,7 +658,7 @@
       () => {
         at(200, () => show(wHead));
         show(wishList);
-        at(600, () => burstEach(wishes, (k) => show(wishes[k]), () => at(2400, () => go(4))));
+        at(600, () => burstEach(wishes, (k) => show(wishes[k]), () => at(3500, () => go(4)), 3200));
       },
       () => {
         at(200, () => show(heart));

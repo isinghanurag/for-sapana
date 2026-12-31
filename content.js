@@ -52,6 +52,9 @@ window.SITE = {
       heading: "My Wishes for 2027",
       items: [
         { icon: "☕", text: "Finally meeting you" },
+        { icon: "✈️", text: "Lots of travel together" },
+        { icon: "🌙", text: "Endless late-night talks and laughs" },
+        { icon: "🪔", text: "Celebrating every festival together" },
         { icon: "🙏", text: "Our families meeting each other" },
         { icon: "💍", text: "Marrying you" },
       ],
