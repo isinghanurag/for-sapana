@@ -24,7 +24,8 @@ window.SITE = {
     year: "2027",
     name: "Sapana",
     // Plays with the film (YouTube, audio only). Phones need one tap before any sound, hence the play button.
-    music: { title: "Happy Ending", artist: "Tees Maar Khan · Vishal-Shekhar", youtubeId: "NSBGYFFw6pA" },
+    // start/end in seconds: just the "Happy Ending… sabka bhala ho" part (1:08–1:54), on repeat
+    music: { title: "Happy Ending", artist: "Tees Maar Khan · Vishal-Shekhar", youtubeId: "zEFLnqNapkk", start: 68, end: 114 },
     // Each blessing bursts out of its own firework
     blessings: {
       heading: "For You, This Year",

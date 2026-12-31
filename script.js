@@ -582,8 +582,15 @@
         player.append(host);
         song = new YT.Player(host, {
           videoId: NY.music.youtubeId,
-          playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, start: NY.music.start || 0 },
-          events: { onReady: (e) => { e.target.setVolume(100); e.target.playVideo(); } },
+          playerVars: Object.assign({ autoplay: 1, controls: 0, rel: 0, playsinline: 1, start: NY.music.start || 0 },
+            NY.music.end ? { end: NY.music.end } : {}),
+          events: {
+            onReady: (e) => { e.target.setVolume(100); e.target.playVideo(); },
+            // loop the chosen part for as long as the film runs
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.ENDED && alive) { e.target.seekTo(NY.music.start || 0, true); e.target.playVideo(); }
+            },
+          },
         });
       });
     };
