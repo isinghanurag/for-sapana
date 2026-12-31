@@ -19,15 +19,44 @@ window.SITE = {
 
   // Temporary New Year film shown before the opening screen. Delete this block to take it down.
   newYear: {
+    gate: "A little film for you",
     title: "Happy New Year",
     year: "2027",
     name: "Sapana",
-    note: [
-      "2026 gave me you.",
-      "2027 is ours to write —",
-      "more laughs, more chapar chapar, a little less gussa,",
-      "and a lifetime of us.",
-    ],
+    // Plays with the film (YouTube, audio only). Phones need one tap before any sound, hence the play button.
+    music: { title: "Pehla Nasha", artist: "Udit Narayan & Sadhana Sargam", youtubeId: "1R8MGdgZDns" },
+    // Each blessing bursts out of its own firework
+    blessings: {
+      heading: "For You, This Year",
+      lines: [
+        "May 2027 fill your days with endless smiles",
+        "Good health for you and all our loved ones",
+        "Success in everything you set your heart on",
+        "Lots of masti, chapar chapar and bamdassi",
+        "And every good thing you do, coming back to you as blessings",
+      ],
+    },
+    // Postcards that fly in (up to 5; the last one lands on top)
+    postcards: {
+      heading: "My Favourite Views",
+      photos: [
+        { src: "assets/trips/her/kochi-diaries/0018.jpg", caption: "Kochi sunsets" },
+        { src: "assets/trips/her/bhopal-diaries-dec26/0009.jpg", caption: "Bhopal, Dec '26" },
+        { src: "assets/wall/0041.jpg", caption: "Lake days" },
+        { src: "assets/wall/0028.jpg", caption: "Pure cuteness" },
+        { src: "assets/wall/cousins-marriage/0001.jpg", caption: "That smile ♡" },
+      ],
+    },
+    // Wishes, in order — each arrives with a firework
+    wishes: {
+      heading: "My Wishes for 2027",
+      items: [
+        { icon: "☕", text: "Finally meeting you" },
+        { icon: "🙏", text: "Our families meeting each other" },
+        { icon: "💍", text: "Marrying you" },
+      ],
+    },
+    love: "I Love You",
     sign: "— Your Chu-kundaar",
     hint: "tap to begin ♡",
   },

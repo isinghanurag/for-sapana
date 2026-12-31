@@ -293,14 +293,18 @@
   const start = (M && M.start) || 0;
   const end = M && M.end;
   let yt = null, ytReady = null, playing = false, loopTimer = null;
+  // the YouTube API loads once and is shared by every player on the page
+  let ytApiReady = null;
+  const ytApi = () => ytApiReady || (ytApiReady = new Promise((resolve) => {
+    if (window.YT && window.YT.Player) return resolve();
+    window.onYouTubeIframeAPIReady = resolve;
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.append(tag);
+  }));
   function loadYT() {
     if (ytReady) return ytReady;
-    ytReady = new Promise((resolve) => {
-      window.onYouTubeIframeAPIReady = resolve;
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.head.append(tag);
-    }).then(() => new Promise((resolve) => {
+    ytReady = ytApi().then(() => new Promise((resolve) => {
       const host = el("div");
       player.append(host);
       yt = new YT.Player(host, {
@@ -371,7 +375,7 @@
     unlock();
   }
 
-  // ---------- New Year film (content.js → newYear): plays on top of the opening screen ----------
+  // ---------- New Year film (content.js → newYear): a short film on top of the opening screen ----------
   if (S.newYear) {
     const NY = S.newYear;
     document.body.classList.add("locked");
@@ -380,27 +384,75 @@
     cover.setAttribute("aria-label", `${NY.title} ${NY.year}`);
     const canvas = el("canvas", "ny-fx");
     const lanterns = el("div", "ny-lanterns");
-    const stage = el("div", "ny-stage");
+    const scene = (...kids) => {
+      const s = el("div", "ny-scene");
+      s.append(...kids);
+      return s;
+    };
+    const show = (n) => { n.classList.remove("out"); n.classList.add("in"); };
+    const hide = (n) => { n.classList.remove("in"); n.classList.add("out"); };
+
+    // Opening frame: browsers only allow sound after a tap, so the film starts with a play button
+    const playBtn = el("span", "ny-play");
+    playBtn.append(el("span", "ny-play-icon", "▶"));
+    const gate = scene(el("p", "ny-kicker", NY.gate || ""), el("p", "ny-gate-name", NY.name), playBtn,
+      el("p", "ny-gate-hint", "tap to play · sound on"));
+    gate.classList.add("on");
+
+    // Scene 1 — Happy New Year, Sapana
     const title = el("p", "ny-title", NY.title);
     const year = el("p", "ny-year", NY.year);
     const name = el("p", "ny-name", NY.name);
-    const note = el("div", "ny-note");
-    const lines = (NY.note || []).map((t) => el("p", "ny-line", t));
-    note.append(...lines);
-    if (NY.sign) lines.push(note.appendChild(el("p", "ny-sign", NY.sign)));
+    // Scene 2 — blessings, each bursting out of a firework
+    const B = NY.blessings || {};
+    const bHead = el("p", "ny-heading", B.heading || "");
+    const pops = el("div", "ny-pops");
+    const blessings = (B.lines || []).map((t) => pops.appendChild(el("p", "ny-pop", t)));
+    // Scene 3 — postcards of her
+    const P = NY.postcards || {};
+    const pHead = el("p", "ny-heading", P.heading || "");
+    const deck = el("div", "ny-deck");
+    const SPOTS = [[-36, -30, -8], [36, -26, 7], [-32, 26, 6], [34, 30, -7], [0, 0, -2]];
+    const cards = (P.photos || []).slice(0, SPOTS.length).map((p, i, all) => {
+      const c = el("figure", "ny-card");
+      const [tx, ty, r] = all.length === 1 ? [0, 0, -2] : SPOTS[SPOTS.length - all.length + i];
+      c.style.cssText = `--tx:${tx}%;--ty:${ty}%;--r:${r}deg;--from:${i % 2 ? 160 : -160}%`;
+      const img = el("img");
+      img.src = p.src;
+      img.alt = p.caption || NY.name;
+      c.append(el("span", "ny-stamp", "♥"), img, el("figcaption", null, p.caption || ""));
+      deck.append(c);
+      return c;
+    });
+    // Scene 4 — wishes, in order, each arriving with a firework
+    const Wd = NY.wishes || {};
+    const wHead = el("p", "ny-heading", Wd.heading || "");
+    const wishList = el("ol", "ny-wishes");
+    const wishes = (Wd.items || []).map((w) => {
+      const li = el("li", "ny-wish");
+      li.append(el("span", "ny-wish-icon", w.icon || "♡"), el("span", "ny-wish-text", w.text));
+      wishList.append(li);
+      return li;
+    });
+    // Scene 5 — I love you
+    const heart = el("span", "ny-heart", "♥");
+    const love = el("p", "ny-love", NY.love || "I Love You");
+    const sign = el("p", "ny-sign", NY.sign || "");
     const hint = el("button", "ny-hint", NY.hint || "tap to begin ♡");
     hint.type = "button";
+    const scenes = [scene(title, year, name), scene(bHead, pops), scene(pHead, deck), scene(wHead, wishList), scene(heart, love, sign, hint)];
     const skip = el("button", "ny-skip", "skip");
     skip.type = "button";
-    stage.append(title, year, name, note, hint);
-    cover.append(canvas, lanterns, stage, skip);
+    cover.append(canvas, lanterns, gate, ...scenes, skip);
     document.body.prepend(cover);
+    [...gate.children].forEach((n, i) => setTimeout(() => show(n), 300 + i * 450));
 
-    // Fireworks: rockets rise and burst into warm, classy colours
+    // Fireworks, party poppers (confetti) — all on one canvas
     const ctx = canvas.getContext("2d");
     const PALETTE = ["#f3dfae", "#ffd27a", "#f6b7c6", "#ffe9f0", "#e9b872", "#fff6e0", "#d98fa3"];
-    let W = 0, H = 0, DPR = 1, raf = 0, alive = true;
-    const rockets = [], sparks = [], flashes = [];
+    const CONFETTI = ["#f3dfae", "#f6b7c6", "#ffffff", "#e9c27a", "#c9a0dc", "#9fd3c7", "#ff8fa3"];
+    let W = 0, H = 0, DPR = 1, raf = 0, alive = true, fxOn = false;
+    const rockets = [], sparks = [], flashes = [], bits = [];
     const size = () => {
       DPR = Math.min(window.devicePixelRatio || 1, 2);
       W = canvas.width = innerWidth * DPR;
@@ -409,9 +461,10 @@
     size();
     addEventListener("resize", size);
     const rand = (a, b) => a + Math.random() * (b - a);
-    const launch = (x = rand(0.12, 0.88)) => {
-      const ty = rand(0.12, 0.45) * H;
-      rockets.push({ x: x * W, y: H, vy: -Math.sqrt(2 * 0.05 * DPR * (H - ty)) * 1.02, ty, color: PALETTE[(Math.random() * PALETTE.length) | 0] });
+    const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+    const launch = (x = rand(0.12, 0.88), top = rand(0.12, 0.42), onBurst) => {
+      const g = 0.18 * DPR;
+      rockets.push({ x: x * W, y: H, vy: -Math.sqrt(2 * g * (H - top * H)), g, color: pick(PALETTE), onBurst });
     };
     const explode = (r) => {
       const willow = Math.random() < 0.3;
@@ -421,14 +474,45 @@
         const a = (i / n) * Math.PI * 2 + rand(-0.05, 0.05);
         const v = speed * rand(0.35, 1);
         sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1,
-          decay: willow ? rand(0.006, 0.01) : rand(0.012, 0.02), color: willow ? "#f3d08a" : (Math.random() < 0.8 ? r.color : "#fff6e0"),
-          g: willow ? 0.03 : 0.045 });
+          decay: willow ? rand(0.006, 0.01) : rand(0.012, 0.02), g: willow ? 0.03 : 0.045,
+          color: willow ? "#f3d08a" : (Math.random() < 0.8 ? r.color : "#fff6e0") });
       }
       flashes.push({ x: r.x, y: r.y, life: 1 });
+      if (r.onBurst) r.onBurst();
+    };
+    // party popper from a bottom corner (side -1 = left, 1 = right)
+    const popper = (side) => {
+      for (let i = 0; i < 90; i++) {
+        const a = -Math.PI / 2 - side * rand(0.12, 0.7);
+        const v = rand(10, 21) * DPR;
+        bits.push({ x: side < 0 ? 0 : W, y: H, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: rand(5, 9) * DPR, h: rand(9, 15) * DPR,
+          rot: rand(0, 6.3), vr: rand(-0.25, 0.25), wob: rand(0, 6.3), color: pick(CONFETTI), life: 1 });
+      }
     };
     const frame = () => {
       if (!alive) return;
       ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const b = bits[i];
+        b.vx *= 0.965;
+        b.vy = b.vy * 0.965 + 0.22 * DPR;
+        b.x += b.vx + Math.sin(b.wob) * 0.6 * DPR;
+        b.y += b.vy;
+        b.rot += b.vr;
+        b.wob += 0.12;
+        if (b.vy > 0) b.life -= 0.005;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, b.life);
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.scale(1, Math.cos(b.wob));
+        ctx.fillStyle = b.color;
+        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+        ctx.restore();
+        if (b.life <= 0 || b.y > H + 40) bits.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "lighter";
       for (let i = flashes.length - 1; i >= 0; i--) {
         const f = flashes[i];
@@ -442,14 +526,14 @@
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.y += r.vy;
-        r.vy += 0.05 * DPR;
+        r.vy += r.g;
         ctx.strokeStyle = "rgba(255,230,190,.9)";
         ctx.lineWidth = 2 * DPR;
         ctx.beginPath();
         ctx.moveTo(r.x, r.y);
-        ctx.lineTo(r.x, r.y - r.vy * 4);
+        ctx.lineTo(r.x, r.y - r.vy * 3);
         ctx.stroke();
-        if (r.vy >= -0.5 || r.y <= r.ty) {
+        if (r.vy >= 0) {
           explode(r);
           rockets.splice(i, 1);
         }
@@ -474,9 +558,13 @@
       ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
     };
+    const startFx = () => { if (!fxOn) { fxOn = true; raf = requestAnimationFrame(frame); } };
 
-    // Sky lanterns drifting up: [left %, delay s, size, duration s]
+    // Sky lanterns drifting up
+    let lanternsOn = false;
     const addLanterns = () => {
+      if (lanternsOn) return;
+      lanternsOn = true;
       for (let i = 0; i < 16; i++) {
         const l = el("span", "ny-lantern");
         l.style.cssText = `--x:${rand(4, 94)}%;--d:${rand(0, 9)}s;--s:${rand(0.55, 1.15)};--t:${rand(13, 20)}s;--sway:${rand(-30, 30)}px`;
@@ -484,37 +572,125 @@
       }
     };
 
-    // The film's timeline
+    // The film's song (separate from the site's music; fades out when the film ends)
+    let song = null;
+    if (NY.music && NY.music.youtubeId) ytApi();
+    const startSong = () => {
+      if (!NY.music || !NY.music.youtubeId) return;
+      ytApi().then(() => {
+        const host = el("div");
+        player.append(host);
+        song = new YT.Player(host, {
+          videoId: NY.music.youtubeId,
+          playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, start: NY.music.start || 0 },
+          events: { onReady: (e) => { e.target.setVolume(100); e.target.playVideo(); } },
+        });
+      });
+    };
+    const stopSong = () => {
+      if (!song || !song.getVolume) return;
+      let v = song.getVolume();
+      const fade = setInterval(() => {
+        v -= 8;
+        if (v > 0) return song.setVolume(v);
+        clearInterval(fade);
+        try { song.stopVideo(); song.destroy(); } catch (e) { /* player already gone */ }
+      }, 100);
+    };
+
+    // The film's timeline: each scene plays, then hands over to the next
     const timers = [];
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const show = (node) => node.classList.add("in");
+    let sceneTimers = [], token = 0, started = false;
+    const at = (ms, fn) => {
+      const t = token;
+      sceneTimers.push(setTimeout(() => t === token && fn(), ms));
+    };
+    const volley = (xs, gap = 140) => xs.forEach((x, i) => at(i * gap, () => launch(x)));
+    // one firework per item; the item appears as it bursts
+    const burstEach = (items, onEach, after) => {
+      const t = token;
+      const step = (k) => {
+        if (t !== token) return;
+        if (k >= items.length) return after();
+        launch(rand(0.38, 0.62), rand(0.2, 0.28), () => {
+          if (t !== token) return;
+          onEach(k);
+          at(2500, () => step(k + 1));
+        });
+      };
+      step(0);
+    };
+    const go = (i) => {
+      sceneTimers.forEach(clearTimeout);
+      sceneTimers = [];
+      token++;
+      hide(gate);
+      gate.classList.remove("on");
+      scenes.forEach((s, j) => {
+        s.classList.toggle("on", j === i);
+        s.classList.toggle("past", j < i);
+      });
+      SCENES[i]();
+    };
+    const SCENES = [
+      () => {
+        startFx();
+        at(300, () => show(title));
+        at(1300, () => show(year));
+        at(2400, () => { show(name); popper(-1); popper(1); });
+        at(2700, () => volley([0.25, 0.75]));
+        [3300, 3800, 4300, 4900, 5400, 6000, 6600, 7200].forEach((t) => at(t, () => launch()));
+        at(4800, () => volley([0.15, 0.5, 0.85], 200));
+        at(9000, () => go(1));
+      },
+      () => {
+        addLanterns();
+        at(200, () => show(bHead));
+        show(pops);
+        at(600, () => burstEach(blessings, (k) => { if (k) hide(blessings[k - 1]); show(blessings[k]); }, () => at(900, () => go(2))));
+      },
+      () => {
+        at(200, () => show(pHead));
+        show(deck);
+        cards.forEach((c, i) => at(700 + i * 1300, () => { show(c); launch(); }));
+        at(700 + cards.length * 1300 + 2600, () => go(3));
+      },
+      () => {
+        at(200, () => show(wHead));
+        show(wishList);
+        at(600, () => burstEach(wishes, (k) => show(wishes[k]), () => at(2400, () => go(4))));
+      },
+      () => {
+        at(200, () => show(heart));
+        at(600, () => { show(love); popper(-1); popper(1); volley([0.1, 0.3, 0.5, 0.7, 0.9]); });
+        at(1800, () => volley([0.2, 0.4, 0.6, 0.8], 180));
+        at(2000, () => show(sign));
+        at(3000, () => show(hint));
+        at(4200, () => timers.push(setInterval(() => launch(), 1500)));
+        at(6500, () => popper(Math.random() < 0.5 ? -1 : 1));
+      },
+    ];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      [title, year, name, ...lines, hint].forEach(show);
-    } else {
-      at(500, () => show(title));
-      at(1500, () => show(year));
-      at(2700, () => show(name));
-      at(3300, () => { raf = requestAnimationFrame(frame); launch(0.3); });
-      [3700, 4100, 4500, 5000, 5300, 5700, 6200, 6500, 7000, 7400, 7900, 8300].forEach((t) => at(t, () => launch()));
-      at(5000, () => launch(0.5));
-      at(5200, addLanterns);
-      lines.forEach((line, i) => at(7600 + i * 1100, () => show(line)));
-      const done = 7600 + lines.length * 1100 + 300;
-      at(done, () => [0.2, 0.35, 0.5, 0.65, 0.8].forEach((x, i) => setTimeout(() => alive && launch(x), i * 120)));
-      at(done + 600, () => show(hint));
-      // gentle fireworks keep going while she reads
-      at(done + 2000, () => timers.push(setInterval(() => launch(), 1600)));
-    }
+    cover.addEventListener("click", (e) => {
+      if (started || e.target.closest(".ny-skip")) return;
+      started = true;
+      startSong();
+      if (reduce) {
+        go(SCENES.length - 1);
+        [heart, love, sign, hint].forEach(show);
+      } else go(0);
+    });
 
     const close = () => {
       if (cover.classList.contains("gone")) return;
       cover.classList.add("gone");
+      stopSong();
       if (!S.intro) unlock();
       setTimeout(() => {
         alive = false;
+        token++;
         cancelAnimationFrame(raf);
-        timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
+        [...timers, ...sceneTimers].forEach((t) => { clearTimeout(t); clearInterval(t); });
         removeEventListener("resize", size);
         cover.remove();
       }, 1500);
