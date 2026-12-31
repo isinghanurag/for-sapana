@@ -647,7 +647,7 @@
         addLanterns();
         at(200, () => show(bHead));
         show(pops);
-        at(600, () => burstEach(blessings, (k) => { if (k) hide(blessings[k - 1]); show(blessings[k]); }, () => at(900, () => go(2)), 4500));
+        at(600, () => burstEach(blessings, (k) => { if (k) hide(blessings[k - 1]); show(blessings[k]); }, () => at(1500, () => go(2)), 6000));
       },
       () => {
         at(200, () => show(pHead));

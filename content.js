@@ -32,6 +32,7 @@ window.SITE = {
         "May 2027 fill your days with endless smiles",
         "Good health for you and all our loved ones",
         "Success in everything you set your heart on",
+        "Lots of travel and beautiful new places to explore",
         "Lots of masti, chapar chapar and bamdassi",
         "And every good thing you do, coming back to you as blessings",
       ],
@@ -52,7 +53,6 @@ window.SITE = {
       heading: "My Wishes for 2027",
       items: [
         { icon: "☕", text: "Finally meeting you" },
-        { icon: "✈️", text: "Lots of travel together" },
         { icon: "🌙", text: "Endless late-night talks and laughs" },
         { icon: "🪔", text: "Celebrating every festival together" },
         { icon: "🙏", text: "Our families meeting each other" },
@@ -60,7 +60,7 @@ window.SITE = {
       ],
     },
     love: "I Love You",
-    sign: "— Your Chu-kundaar",
+    sign: "— Mr. & Mrs. Singh of 2027",
     hint: "tap to begin ♡",
   },
 
