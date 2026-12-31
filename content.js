@@ -24,7 +24,7 @@ window.SITE = {
     year: "2027",
     name: "Sapana",
     // Plays with the film (YouTube, audio only). Phones need one tap before any sound, hence the play button.
-    music: { title: "Pehla Nasha", artist: "Udit Narayan & Sadhana Sargam", youtubeId: "1R8MGdgZDns" },
+    music: { title: "Happy Ending", artist: "Tees Maar Khan · Vishal-Shekhar", youtubeId: "NSBGYFFw6pA" },
     // Each blessing bursts out of its own firework
     blessings: {
       heading: "For You, This Year",
